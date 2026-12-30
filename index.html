@@ -57,17 +57,21 @@
   .view h2 { margin-top: 32px; }
 
   html { min-height: 100%; background: #f6f5f0; }
-  body { min-height: 100vh; background: transparent; isolation: isolate; }
+  body {
+    min-height: 100vh;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 16% 18%, rgb(239 221 208 / 42%), transparent 55%),
+      radial-gradient(ellipse at 84% 78%, rgb(223 229 218 / 46%), transparent 58%),
+      #f6f5f0;
+  }
   #paper-shader-background {
     position: fixed;
     z-index: -1;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    background:
-      radial-gradient(ellipse at 16% 18%, rgb(239 221 208 / 42%), transparent 55%),
-      radial-gradient(ellipse at 84% 78%, rgb(223 229 218 / 46%), transparent 58%),
-      #f6f5f0;
+    background: transparent;
   }
   #paper-shader-background > div, #paper-shader-background canvas {
     width: 100%;
