@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="Practical, beginner-friendly guides to skin care, hair, grooming, movement, personal style and confidence.">
+<meta name="theme-color" content="#050711">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glow Like a Star — Everyday self-care, made simple">
+<meta property="og:description" content="Simple, thoughtful guides to self-care, grooming, personal style and confidence.">
+<meta property="og:url" content="https://damndd10.github.io/dd10/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://damndd10.github.io/dd10/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glow Like a Star</title>
@@ -16,6 +25,12 @@
   @keyframes aurora-drift { from { transform: translate3d(-3%, -2%, 0) rotate(-5deg) scale(1); } to { transform: translate3d(3%, 2%, 0) rotate(6deg) scale(1.12); } }
   .wrap { width: 86%; max-width: 640px; margin: auto; }
   header { border-bottom: 1px solid rgb(255 255 255 / 10%); padding: 22px 0; backdrop-filter: blur(16px); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  nav { display: flex; gap: 18px; }
+  nav a { color: #b8c3d5; font-size: .75rem; text-decoration: none; }
+  nav a:hover { color: #75e8d4; }
+  .skip-link { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 14px; border-radius: 20px; background: #e8fff9; color: #071a20; }
+  .skip-link:focus { top: 10px; }
   .logo { font-size: 1.5rem; font-weight: 750; letter-spacing: -0.06em; color: #f5f6ff; }
   .logo b, .dot { color: #62ead2; }
   .eyebrow { margin: 60px 0 20px; color: #a8b5c8; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; }
@@ -54,8 +69,7 @@
   .card.cover-grooming { --art: radial-gradient(ellipse at 75% 24%, #c5e2a2 0, transparent 22%), radial-gradient(ellipse at 76% 65%, #367c68 0, transparent 40%), linear-gradient(135deg, #102c32, #356b5d 55%, #9eae79); }
   .card.cover-style { --art: radial-gradient(ellipse at 76% 22%, #e8c4ff 0, transparent 22%), radial-gradient(ellipse at 75% 68%, #7545a2 0, transparent 40%), linear-gradient(135deg, #20183c, #60417f 55%, #bd83a9); }
   .card.cover-confidence { --art: linear-gradient(180deg, rgb(5 8 20 / 4%) 0%, rgb(5 8 20 / 12%) 34%, rgb(5 8 20 / 82%) 100%), url("confidence.png"); min-height: 285px; border-color: rgb(181 205 255 / 42%); }
-  .card.cover-confidence::before { background-position: center, center 42%, center; background-size: cover, cover, auto; background-repeat: no-repeat, no-repeat, repeat; }
-  .card.cover-confidence::before { background: var(--art); filter: saturate(1.08) contrast(1.04); }
+  .card.cover-confidence::before { background-image: var(--art); background-position: center, center 42%; background-size: cover, cover; background-repeat: no-repeat, no-repeat; filter: saturate(1.08) contrast(1.04); }
   .card.cover-confidence::after { background: linear-gradient(180deg, rgb(5 8 20 / 2%) 0%, rgb(5 8 20 / 8%) 38%, rgb(5 8 20 / 88%) 100%); }
   .card.cover-confidence strong { max-width: 100%; font-size: clamp(2.2rem, 9vw, 3.2rem); letter-spacing: -.06em; }
   .card.cover-confidence small { display: inline-block; padding: 7px 10px; border: 1px solid rgb(255 255 255 / 34%); border-radius: 999px; background: rgb(8 13 30 / 30%); backdrop-filter: blur(8px); font-size: .65rem; letter-spacing: .12em; }
@@ -68,11 +82,13 @@
   .view h2 { margin-top: 32px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   @media (min-width: 700px) { .card { min-height: 280px; } }
+  @media (max-width: 480px) { nav { gap: 10px; } nav a { font-size: .68rem; } .logo { font-size: 1.25rem; } }
 </style>
 </head>
 <body>
-<header><div class="wrap logo">glow like a star<b>.</b></div></header>
-<main class="wrap">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header><div class="wrap header-inner"><a class="logo" href="#home" aria-label="Glow Like a Star home">glow like a star<b>.</b></a><nav aria-label="Main navigation"><a href="#topics">Topics</a><a href="#hair">Hair guide</a><a href="#confidence">Confidence</a></nav></div></header>
+<main class="wrap" id="main-content">
   <div id="home">
   <p class="eyebrow"><span class="dot">●</span> LOOKS · GROOMING · CONFIDENCE</p>
   <h1 style="font-size:clamp(2.6rem,12vw,4.5rem)">To become a star, you must burn like <em>one.</em></h1>
@@ -104,7 +120,14 @@
   <section class="view" id="face">
     <a class="back" href="#topics">← All topics</a>
     <h2>Face and Skin Care</h2>
-    <p>Data coming soon.</p>
+    <p class="intro">A calm, practical starting point for caring for your skin. You do not need a complicated routine or a shelf full of products.</p>
+    <h2>Keep it<br><em>simple.</em></h2>
+    <details><summary>1. Cleanse gently</summary><p>Wash with lukewarm water and a gentle cleanser when needed, especially after sweating. Use your fingertips rather than scrubbing, then rinse thoroughly. If your skin feels tight or stings, the cleanser may be too harsh.</p></details>
+    <details><summary>2. Moisturise</summary><p>Apply a moisturiser that feels comfortable on your skin. A simple, fragrance-free option can be a good place to start if your skin is easily irritated. Follow the product label and stop if it causes a reaction.</p></details>
+    <details><summary>3. Protect from the sun</summary><p>When spending time outdoors, use broad-spectrum SPF 30 or higher sunscreen and reapply as directed on the label, especially after swimming or sweating. Shade, hats and clothing also help protect skin.</p></details>
+    <details><summary>4. Avoid picking and harsh hacks</summary><p>Picking at spots can irritate skin and increase the chance of marks. Avoid lemon juice, abrasive scrubs, toothpaste and unverified online mixtures. Introduce one new product at a time so you can tell how your skin responds.</p></details>
+    <details><summary>5. Give routines time</summary><p>Skin can change with weather, hormones and other factors. Keep the routine comfortable and consistent rather than switching products constantly. Ask a healthcare professional about persistent, painful or worrying skin problems.</p></details>
+    <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Hair and Beard page -->
   <section class="view" id="hair">
@@ -186,25 +209,53 @@
   <section class="view" id="fitness">
     <a class="back" href="#topics">← All topics</a>
     <h2>Body and Fitness</h2>
-    <p>Data coming soon.</p>
+    <p class="intro">Movement should support your energy, strength, skills and mood—not be a punishment or a way to chase a particular appearance.</p>
+    <h2>Build healthy<br><em>habits.</em></h2>
+    <details><summary>Move in ways you enjoy</summary><p>Walking, cycling, dancing, swimming, playing a sport or active games all count. Choose activities that feel enjoyable and fit your day. Start comfortably and build skills gradually.</p></details>
+    <details><summary>Learn good technique</summary><p>For new movements, begin with an easy version and focus on control. Ask a qualified coach, teacher or trusted adult to help you learn unfamiliar exercises. Stop if you feel pain, dizziness or unwell.</p></details>
+    <details><summary>Make room for recovery</summary><p>Rest is part of being active. Give yourself time to recover, vary activities and pay attention to how you feel. Sleep, regular meals and hydration support everyday wellbeing.</p></details>
+    <details><summary>Keep goals about skills and wellbeing</summary><p>Try goals such as learning a new skill, enjoying a team activity, feeling more comfortable on a walk or building consistency. Bodies develop differently, and comparing appearance or performance with others is not a useful measure of health.</p></details>
+    <details><summary>When to get support</summary><p>If an activity causes ongoing pain or you have a health concern, pause and speak with a trusted adult and healthcare professional. A qualified coach can help make activities safer and more accessible.</p></details>
+    <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Grooming and Hygiene page -->
   <section class="view" id="grooming">
     <a class="back" href="#topics">← All topics</a>
     <h2>Grooming and Hygiene</h2>
-    <p>Data coming soon.</p>
+    <p class="intro">Good grooming is mostly a collection of small, comfortable habits. Choose what works for your needs and keep tools clean.</p>
+    <h2>Everyday<br><em>essentials.</em></h2>
+    <details><summary>Shower and wash gently</summary><p>Wash regularly, especially after getting sweaty or dirty. Use lukewarm water and a gentle cleanser where needed. Rinse well and dry by patting rather than rubbing hard.</p></details>
+    <details><summary>Look after your teeth</summary><p>Brush twice a day with fluoride toothpaste and a soft toothbrush. Clean between teeth daily if you can, and follow your dentist’s advice. Replace a worn toothbrush and do not share it.</p></details>
+    <details><summary>Keep hands and nails clean</summary><p>Wash hands with soap and water, including before eating and after using the bathroom. Keep nails clean and avoid biting or picking at the surrounding skin.</p></details>
+    <details><summary>Choose deodorant comfortably</summary><p>Deodorant can help manage body odour; antiperspirant helps reduce sweating. Follow the label and avoid applying products to irritated or broken skin. Fragrance-free options may suit sensitive skin.</p></details>
+    <details><summary>Care for personal items</summary><p>Do not share razors, toothbrushes or personal towels. Wash towels and clothing regularly and allow them to dry fully between uses.</p></details>
+    <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Style page -->
   <section class="view" id="style">
     <a class="back" href="#topics">← All topics</a>
     <h2>Style</h2>
-    <p>Data coming soon.</p>
+    <p class="intro">Personal style is a way to express yourself. It does not require expensive labels or following every trend.</p>
+    <h2>Find your<br><em>own style.</em></h2>
+    <details><summary>Start with comfort</summary><p>Choose clothes that let you move comfortably and suit the activities you do. Check the fit, fabric and weather rather than chasing a particular silhouette.</p></details>
+    <details><summary>Build useful combinations</summary><p>Start with a few pieces you already like that can be worn in different combinations. Neutral basics can pair easily with colours, patterns or one standout item.</p></details>
+    <details><summary>Use colour thoughtfully</summary><p>If you are unsure where to begin, pair one colour you enjoy with a neutral shade. There are no fixed rules—try combinations and keep the ones that feel like you.</p></details>
+    <details><summary>Care for what you own</summary><p>Follow garment care labels, wash items when needed and repair small issues where practical. Clean, cared-for clothing often lasts longer.</p></details>
+    <details><summary>Dress for the occasion</summary><p>Consider the weather, comfort, activity and any dress requirements. You can express your personality while still choosing clothes that work for the situation.</p></details>
+    <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Confidence page -->
   <section class="view" id="confidence">
     <a class="back" href="#topics">← All topics</a>
     <h2>Confidence</h2>
-    <p>Data coming soon.</p>
+    <p class="intro">Confidence is not about being perfect or impressing everyone. It grows through self-respect, practice and treating people well.</p>
+    <h2>Build from<br><em>within.</em></h2>
+    <details><summary>Speak to yourself with respect</summary><p>Notice when your inner commentary becomes harsh. Try speaking to yourself as you would to someone you care about: honestly, but without insults. You do not need to love every part of yourself every day to deserve respect.</p></details>
+    <details><summary>Practise small acts of courage</summary><p>Confidence often follows action. Try asking a question, joining an activity, sharing an idea or learning something unfamiliar. Start with manageable steps and give yourself credit for practising.</p></details>
+    <details><summary>Listen and communicate clearly</summary><p>Make eye contact if it feels comfortable, listen without interrupting and speak at a pace that feels natural. You do not need to be the loudest person in the room to communicate confidently.</p></details>
+    <details><summary>Set boundaries</summary><p>It is okay to say no, ask for time to think or leave a situation that feels uncomfortable. Respect other people’s boundaries too. Ask a trusted adult for support if someone repeatedly ignores yours.</p></details>
+    <details><summary>Learn from mistakes</summary><p>Everyone makes mistakes. Think about what you can learn, make things right when needed and move forward. One awkward moment does not define you.</p></details>
+    <a class="back" href="#topics">← Explore another topic</a>
   </section>
 </main>
 <footer><div class="wrap">
