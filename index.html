@@ -48,12 +48,12 @@
   .card small { display: block; margin-top: 13px; font-size: .78rem; letter-spacing: .02em; color: rgb(255 255 255 / 78%); }
   .card .face { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; z-index: -1; opacity: 0; }
   .card .face img, .card .face i { display: none; }
-  .card:nth-of-type(1) { --art: radial-gradient(ellipse at 75% 25%, #f5a6a6 0, transparent 22%), radial-gradient(ellipse at 78% 60%, #7d356d 0, transparent 40%), linear-gradient(135deg, #211a42, #a04468 52%, #f0a477); }
-  .card:nth-of-type(2) { --art: radial-gradient(ellipse at 72% 22%, #a6e7d8 0, transparent 20%), radial-gradient(ellipse at 78% 68%, #227d86 0, transparent 38%), linear-gradient(135deg, #101d3b, #315c80 52%, #172b49); }
-  .card:nth-of-type(3) { --art: radial-gradient(ellipse at 78% 24%, #ffc77b 0, transparent 21%), radial-gradient(ellipse at 72% 65%, #a34439 0, transparent 40%), linear-gradient(135deg, #321d32, #9b4a43 55%, #e08c5d); }
-  .card:nth-of-type(4) { --art: radial-gradient(ellipse at 75% 24%, #c5e2a2 0, transparent 22%), radial-gradient(ellipse at 76% 65%, #367c68 0, transparent 40%), linear-gradient(135deg, #102c32, #356b5d 55%, #9eae79); }
-  .card:nth-of-type(5) { --art: radial-gradient(ellipse at 76% 22%, #e8c4ff 0, transparent 22%), radial-gradient(ellipse at 75% 68%, #7545a2 0, transparent 40%), linear-gradient(135deg, #20183c, #60417f 55%, #bd83a9); }
-  .card:nth-of-type(6) { --art: radial-gradient(ellipse at 75% 22%, #a5c5ff 0, transparent 22%), radial-gradient(ellipse at 76% 68%, #3455a0 0, transparent 40%), linear-gradient(135deg, #111d3d, #3b548d 55%, #6e8db7); }
+  .card.cover-face { --art: radial-gradient(ellipse at 75% 25%, #f5a6a6 0, transparent 22%), radial-gradient(ellipse at 78% 60%, #7d356d 0, transparent 40%), linear-gradient(135deg, #211a42, #a04468 52%, #f0a477); }
+  .card.cover-hair { --art: radial-gradient(ellipse at 72% 22%, #a6e7d8 0, transparent 20%), radial-gradient(ellipse at 78% 68%, #227d86 0, transparent 38%), linear-gradient(135deg, #101d3b, #315c80 52%, #172b49); }
+  .card.cover-fitness { --art: radial-gradient(ellipse at 78% 24%, #ffc77b 0, transparent 21%), radial-gradient(ellipse at 72% 65%, #a34439 0, transparent 40%), linear-gradient(135deg, #321d32, #9b4a43 55%, #e08c5d); }
+  .card.cover-grooming { --art: radial-gradient(ellipse at 75% 24%, #c5e2a2 0, transparent 22%), radial-gradient(ellipse at 76% 65%, #367c68 0, transparent 40%), linear-gradient(135deg, #102c32, #356b5d 55%, #9eae79); }
+  .card.cover-style { --art: radial-gradient(ellipse at 76% 22%, #e8c4ff 0, transparent 22%), radial-gradient(ellipse at 75% 68%, #7545a2 0, transparent 40%), linear-gradient(135deg, #20183c, #60417f 55%, #bd83a9); }
+  .card.cover-confidence { --art: radial-gradient(ellipse at 75% 22%, #a5c5ff 0, transparent 22%), radial-gradient(ellipse at 76% 68%, #3455a0 0, transparent 40%), linear-gradient(135deg, #111d3d, #3b548d 55%, #6e8db7); }
   .card:nth-of-type(n)::before { background-image: var(--art), repeating-linear-gradient(125deg, transparent 0 34px, rgb(255 255 255 / 5%) 35px 36px, transparent 37px 72px); }
   .view { display: none; min-height: 60vh; scroll-margin-top: 100px; }
   .view:target { display: block; }
@@ -74,22 +74,22 @@
   <a class="button" href="#topics">Explore topics ↓</a>
 
   <h2 id="topics">Pick your<br><em>glow up.</em></h2>
-    <a class="card" href="#face" aria-label="Face and Skin Care — Clear, healthy skin basics">
+    <a class="card cover-face" href="#face" aria-label="Face and Skin Care — Clear, healthy skin basics">
       <span><strong>Face and<br>Skin Care</strong><small>01 / THE SELF-CARE EDIT</small></span>
     </a>
-    <a class="card" href="#hair" aria-label="Hair and Beard — Cuts, care and styling">
+    <a class="card cover-hair" href="#hair" aria-label="Hair and Beard — Cuts, care and styling">
       <span><strong>Hair and<br>Beard</strong><small>02 / THE TEXTURE ISSUE</small></span>
     </a>
-    <a class="card" href="#fitness" aria-label="Body and Fitness — Move, train and recover">
+    <a class="card cover-fitness" href="#fitness" aria-label="Body and Fitness — Move, train and recover">
       <span><strong>Body and<br>Fitness</strong><small>03 / THE MOTION STUDY</small></span>
     </a>
-    <a class="card" href="#grooming" aria-label="Grooming and Hygiene — Daily habits that count">
+    <a class="card cover-grooming" href="#grooming" aria-label="Grooming and Hygiene — Daily habits that count">
       <span><strong>Grooming and<br>Hygiene</strong><small>04 / THE DAILY RITUAL</small></span>
     </a>
-    <a class="card" href="#style" aria-label="Style — Clothes that suit you">
+    <a class="card cover-style" href="#style" aria-label="Style — Clothes that suit you">
       <span><strong>Style</strong><small>05 / THE PERSONAL UNIFORM</small></span>
     </a>
-    <a class="card" href="#confidence" aria-label="Confidence — Carry yourself well">
+    <a class="card cover-confidence" href="#confidence" aria-label="Confidence — Carry yourself well">
       <span><strong>Confidence</strong><small>06 / THE INNER GLOW</small></span>
     </a>
   </div>
