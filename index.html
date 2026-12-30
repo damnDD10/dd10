@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glow Like a Star</title>
 <style>
@@ -31,23 +32,94 @@
   footer summary { padding: 14px 0; font-size: 0.9rem; }
   footer details p { padding: 0 0 14px; line-height: 1.7; }
   footer a { color: #a65c3e; overflow-wrap: anywhere; }
+  h1, h2, .logo, .card strong { font-family: "Bricolage Grotesque", "Segoe UI", Roboto, sans-serif; }
+  .card { display: flex; align-items: center; gap: 10px; min-height: 190px; padding: 22px; margin-bottom: 14px; border-radius: 8px 8px 32px 32px; color: #25352d; text-decoration: none; }
+  .card > span:first-child { flex: 1; min-width: 0; }
+  .card strong { display: block; font-size: clamp(1.5rem, 7vw, 2.3rem); font-weight: 800; line-height: 1.1; }
+  .card small { display: block; margin-top: 18px; font-size: 0.95rem; color: #59645d; }
+  .face { width: 38%; max-width: 190px; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; }
+  .face img { width: 100%; height: 100%; object-fit: contain; }
+  .face i { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border: 2px dashed #a65c3e; border-radius: 50%; }
+  .face img + i { display: none; }
+  .view { display: none; min-height: 60vh; scroll-margin-top: 100px; }
+  .view:target { display: block; }
+  body:has(.view:target) #home { display: none; }
+  .back { display: inline-block; margin-top: 28px; color: #a65c3e; }
+  .view h2 { margin-top: 32px; }
 </style>
 </head>
 <body>
 <header><div class="wrap logo">glow like a star<b>.</b></div></header>
 <main class="wrap">
+  <div id="home">
   <p class="eyebrow"><span class="dot">●</span> LOOKS · GROOMING · CONFIDENCE</p>
   <h1 style="font-size:clamp(2.6rem,12vw,4.5rem)">To become a star, you must burn like <em>one.</em></h1>
   <p class="intro">Simple, science-based tips to help you look after yourself and feel confident.</p>
   <a class="button" href="#topics">Explore topics ↓</a>
 
   <h2 id="topics">Pick your<br><em>glow up.</em></h2>
-  <details><summary>Face and Skin</summary><p>Data coming soon.</p></details>
-  <details><summary>Hair and Beard</summary><p>Data coming soon.</p></details>
-  <details><summary>Body and Fitness</summary><p>Data coming soon.</p></details>
-  <details><summary>Grooming and Hygiene</summary><p>Data coming soon.</p></details>
-  <details><summary>Style</summary><p>Data coming soon.</p></details>
-  <details><summary>Confidence</summary><p>Data coming soon.</p></details>
+    <a class="card" href="#face" style="background:#efddd0">
+      <span><strong>Face and Skin Care</strong><small>Clear, healthy skin basics</small></span>
+      <span class="face"><img src="face.png" alt="" onerror="this.remove()"><i>face</i></span>
+    </a>
+    <a class="card" href="#hair" style="background:#e2e0eb">
+      <span><strong>Hair and Beard</strong><small>Cuts, care and styling</small></span>
+      <span class="face"><img src="hair.png" alt="" onerror="this.remove()"><i>face</i></span>
+    </a>
+    <a class="card" href="#fitness" style="background:#dfe5da">
+      <span><strong>Body and Fitness</strong><small>Move, train and recover</small></span>
+      <span class="face"><img src="fitness.png" alt="" onerror="this.remove()"><i>face</i></span>
+    </a>
+    <a class="card" href="#grooming" style="background:#efddd0">
+      <span><strong>Grooming and Hygiene</strong><small>Daily habits that count</small></span>
+      <span class="face"><img src="grooming.png" alt="" onerror="this.remove()"><i>face</i></span>
+    </a>
+    <a class="card" href="#style" style="background:#e2e0eb">
+      <span><strong>Style</strong><small>Clothes that suit you</small></span>
+      <span class="face"><img src="style.png" alt="" onerror="this.remove()"><i>face</i></span>
+    </a>
+    <a class="card" href="#confidence" style="background:#dfe5da">
+      <span><strong>Confidence</strong><small>Carry yourself well</small></span>
+      <span class="face"><img src="confidence.png" alt="" onerror="this.remove()"><i>face</i></span>
+    </a>
+  </div>
+
+  <!-- Face and Skin Care page -->
+  <section class="view" id="face">
+    <a class="back" href="#topics">← All topics</a>
+    <h2>Face and Skin Care</h2>
+    <p>Data coming soon.</p>
+  </section>
+  <!-- Hair and Beard page -->
+  <section class="view" id="hair">
+    <a class="back" href="#topics">← All topics</a>
+    <h2>Hair and Beard</h2>
+    <p>Data coming soon.</p>
+  </section>
+  <!-- Body and Fitness page -->
+  <section class="view" id="fitness">
+    <a class="back" href="#topics">← All topics</a>
+    <h2>Body and Fitness</h2>
+    <p>Data coming soon.</p>
+  </section>
+  <!-- Grooming and Hygiene page -->
+  <section class="view" id="grooming">
+    <a class="back" href="#topics">← All topics</a>
+    <h2>Grooming and Hygiene</h2>
+    <p>Data coming soon.</p>
+  </section>
+  <!-- Style page -->
+  <section class="view" id="style">
+    <a class="back" href="#topics">← All topics</a>
+    <h2>Style</h2>
+    <p>Data coming soon.</p>
+  </section>
+  <!-- Confidence page -->
+  <section class="view" id="confidence">
+    <a class="back" href="#topics">← All topics</a>
+    <h2>Confidence</h2>
+    <p>Data coming soon.</p>
+  </section>
 </main>
 <footer><div class="wrap">
   <h2>Good to <em>know.</em></h2>
@@ -59,7 +131,7 @@
   </details>
   <details>
     <summary>Privacy</summary>
-    <p>We don't ask for personal information on this site. If you email us, we receive your email address and what you send. Our host, GitHub Pages, logs visitors' IP addresses for security. Contact: <a href="mailto:glowlikeastar.site@gmail.com">glowlikeastar.site@gmail.com</a></p>
+    <p>We don't ask for personal information on this site. If you email us, we receive your email address and what you send. Our host, GitHub Pages, logs visitors' IP addresses for security. Our font loads from Google Fonts, so Google receives your IP address when the page loads. Contact: <a href="mailto:glowlikeastar.site@gmail.com">glowlikeastar.site@gmail.com</a></p>
   </details>
   <p>© Glow Like a Star</p>
 </div></footer>
