@@ -3,6 +3,8 @@ const primaryNav = document.querySelector("#primary-nav");
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 
+document.querySelector("#hero-title").innerHTML = 'Is DD10<br>da <span class="hero-highlight">G.O.A.T?</span>';
+document.title = "Is DD10 da G.O.A.T?";
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 menuToggle.addEventListener("click", () => {
@@ -20,15 +22,5 @@ primaryNav.addEventListener("click", (event) => {
 
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  formStatus.classList.remove("error");
-
-  if (!contactForm.reportValidity()) {
-    formStatus.textContent = "Please check the highlighted fields and try again.";
-    formStatus.classList.add("error");
-    return;
-  }
-
-  const name = contactForm.elements.name.value.trim();
-  formStatus.textContent = `Thanks, ${name}! Your note is ready. We’ll be in touch soon.`;
-  contactForm.reset();
+  formStatus.textContent = "This form isn't connected yet, so nothing was sent.";
 });
