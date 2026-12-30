@@ -23,7 +23,7 @@
   * { box-sizing: border-box; }
   :root { color-scheme: dark; }
   html { min-height: 100%; background: #050711; scroll-behavior: smooth; scroll-padding-top: 1rem; }
-  body { margin: 0; min-height: 100vh; color: #f2f4ff; font-family: "Avenir Next", "Segoe UI", Roboto, sans-serif; background: #050711; overflow-x: hidden; }
+  body { position: relative; isolation: isolate; margin: 0; min-height: 100vh; color: #f2f4ff; font-family: "Avenir Next", "Segoe UI", Roboto, sans-serif; background: #050711; overflow-x: hidden; }
   body::before, body::after { content: ""; position: fixed; inset: -35%; z-index: -1; pointer-events: none; filter: blur(65px); opacity: .72; }
   body::before { background: radial-gradient(ellipse at 20% 28%, #075e67 0, transparent 34%), radial-gradient(ellipse at 72% 24%, #49317d 0, transparent 32%), radial-gradient(ellipse at 54% 75%, #075b54 0, transparent 36%), radial-gradient(ellipse at 90% 80%, #182e73 0, transparent 32%); animation: aurora-drift 22s ease-in-out infinite alternate; }
   body::after { background: radial-gradient(ellipse at 48% 12%, rgb(49 214 190 / 22%), transparent 32%), radial-gradient(ellipse at 12% 80%, rgb(133 83 222 / 19%), transparent 34%); animation: aurora-drift 30s ease-in-out infinite alternate-reverse; }
