@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://damndd10.github.io/dd10/sitemap.xml
