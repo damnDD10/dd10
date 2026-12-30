@@ -5,32 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glow Like a Star</title>
 <style>
-  body { margin: 0; background: #12101c; color: #f5f1ff; font-family: system-ui, sans-serif; }
-  header, main, footer { max-width: 600px; margin: auto; padding: 24px 20px; text-align: center; }
-  h1 { font-size: 2.6rem; margin: 30px 0 10px; }
-  h1 span { color: #ffc857; }
-  p { color: #bdb6d3; line-height: 1.6; }
-  details { background: #1f1b30; border-radius: 14px; margin: 14px 0; text-align: left; }
-  summary { padding: 20px; font-size: 1.15rem; font-weight: 600; cursor: pointer; }
-  details p { margin: 0; padding: 0 20px 20px; }
-  footer { font-size: 0.85rem; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f5f0; color: #25352d; font-family: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
+  .wrap { width: 86%; max-width: 640px; margin: auto; }
+  header { border-bottom: 1px solid #dedfd7; padding: 22px 0; }
+  .logo { font-size: 1.5rem; font-weight: 750; letter-spacing: -0.06em; }
+  .logo b, .dot { color: #e48660; }
+  .eyebrow { margin: 60px 0 20px; color: #657369; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.13em; }
+  h1 { margin: 0; font-size: clamp(3.6rem, 17vw, 6rem); line-height: 0.95; font-weight: 600; letter-spacing: -0.07em; }
+  em { color: #d27550; font-family: Georgia, serif; font-weight: 400; }
+  .intro { color: #647068; line-height: 1.8; margin: 28px 0; }
+  .button { display: inline-block; background: #25352d; color: #fff; padding: 16px 26px; border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+  h2 { font-size: 2.6rem; line-height: 1; font-weight: 500; letter-spacing: -0.06em; margin: 80px 0 28px; }
+  details { border-radius: 6px; margin-bottom: 12px; background: #dfe5da; }
+  details:nth-of-type(3n+1) { background: #efddd0; }
+  details:nth-of-type(3n+2) { background: #e2e0eb; }
+  summary { padding: 28px 22px; font-size: 1.3rem; font-weight: 550; letter-spacing: -0.03em; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: #a65c3e; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0; padding: 0 22px 26px; color: #59645d; }
+  footer { border-top: 1px solid #dedfd7; margin-top: 70px; padding: 26px 0 40px; color: #647068; font-size: 0.75rem; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Glow Like <span>a Star ✨</span></h1>
-  <p>Science-based tips on looks, grooming and confidence.</p>
-</header>
-<main>
-  <details><summary>🧴 Face and Skin</summary><p>Data coming soon.</p></details>
-  <details><summary>💇 Hair and Beard</summary><p>Data coming soon.</p></details>
-  <details><summary>💪 Body and Fitness</summary><p>Data coming soon.</p></details>
-  <details><summary>🪥 Self-Grooming and Hygiene</summary><p>Data coming soon.</p></details>
-  <details><summary>👕 Style</summary><p>Data coming soon.</p></details>
-  <details><summary>😎 Confidence</summary><p>Data coming soon.</p></details>
+<header><div class="wrap logo">glow like a star<b>.</b></div></header>
+<main class="wrap">
+  <p class="eyebrow"><span class="dot">●</span> LOOKS · GROOMING · CONFIDENCE</p>
+  <h1>Glow like<br>a <em>star.</em></h1>
+  <p class="intro">Simple, science-based tips to help you look after yourself and feel confident.</p>
+  <a class="button" href="#topics">Explore topics ↓</a>
+
+  <h2 id="topics">Pick your<br><em>glow up.</em></h2>
+  <details><summary>Face and Skin</summary><p>Data coming soon.</p></details>
+  <details><summary>Hair and Beard</summary><p>Data coming soon.</p></details>
+  <details><summary>Body and Fitness</summary><p>Data coming soon.</p></details>
+  <details><summary>Grooming and Hygiene</summary><p>Data coming soon.</p></details>
+  <details><summary>Style</summary><p>Data coming soon.</p></details>
+  <details><summary>Confidence</summary><p>Data coming soon.</p></details>
 </main>
-<footer>
-  <p>© Glow Like a Star</p>
-</footer>
+<footer><div class="wrap">© Glow Like a Star</div></footer>
 </body>
 </html>
