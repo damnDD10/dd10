@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="Explore practical, beginner-friendly guides to skin care, hair care, grooming, fitness, personal style and confidence. Simple self-care advice, made clear.">
-<meta name="theme-color" content="#050711">
+<meta name="theme-color" content="#090908">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Glow Like a Star">
 <meta property="og:title" content="Glow Like a Star — Everyday self-care, made simple">
@@ -108,6 +108,41 @@
   }
   @media (max-width:390px) { nav { gap:8px; } nav a { font-size:.53rem; } .logo { font-size:1.45rem; } }
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+  /* Editorial topic index: one existing photographic feature, five clean guide links. */
+  .topic-layout { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:clamp(18px,3vw,34px); align-items:stretch; }
+  .topic-feature { position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:590px; overflow:hidden; border:1px solid var(--line); background:#171510; color:var(--ink); text-decoration:none; }
+  .topic-feature::before { content:""; position:absolute; z-index:-2; inset:0; background:linear-gradient(180deg,rgba(8,8,7,.02) 24%,rgba(8,8,7,.18) 52%,rgba(8,8,7,.88) 100%),url("confidence.png") center 42%/cover no-repeat; filter:saturate(.78) contrast(1.05); transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+  .topic-feature::after { content:""; position:absolute; z-index:-1; inset:0; border:1px solid rgba(232,211,170,.12); pointer-events:none; }
+  .topic-feature:hover { border-color:rgba(218,185,120,.72); }
+  .topic-feature:hover::before { transform:scale(1.035); }
+  .topic-feature-copy { display:block; width:100%; padding:clamp(22px,4vw,38px); }
+  .topic-feature-kicker { display:block; margin-bottom:16px; color:#e2cfaa; font-size:.61rem; font-weight:700; letter-spacing:.18em; }
+  .topic-feature strong { display:block; color:#f5f0e7; font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(3.5rem,7vw,6rem); font-weight:500; letter-spacing:-.055em; line-height:.82; }
+  .topic-feature-note { display:block; margin-top:17px; color:rgba(246,239,226,.82); font-size:.75rem; letter-spacing:.03em; }
+  .topic-list { display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  .topic-link { display:grid; grid-template-columns:36px minmax(0,1fr) 22px; align-items:center; gap:12px; min-height:calc(590px / 5); border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; transition:padding .25s,background .25s; }
+  .topic-link:hover { padding-inline:10px; background:rgba(200,166,106,.055); }
+  .topic-number { color:var(--gold); font-family:"Cormorant Garamond",Georgia,serif; font-size:1.3rem; }
+  .topic-copy { display:block; min-width:0; }
+  .topic-copy strong { display:block; color:#eee9df; font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(1.55rem,2.6vw,2.25rem); font-weight:500; letter-spacing:-.025em; line-height:1; }
+  .topic-copy small { display:block; margin-top:9px; color:#968d7d; font-size:.55rem; font-weight:700; letter-spacing:.14em; }
+  .topic-arrow { color:var(--gold); font-size:1.05rem; text-align:right; transition:transform .25s; }
+  .topic-link:hover .topic-arrow { transform:translate(3px,-3px); }
+  @media (max-width:700px) {
+    .topic-layout { grid-template-columns:1fr; gap:22px; }
+    .topic-feature { min-height:340px; }
+    .topic-feature-copy { padding:24px; }
+    .topic-feature strong { font-size:clamp(3.5rem,15vw,5rem); }
+    .topic-link { min-height:86px; grid-template-columns:30px minmax(0,1fr) 20px; gap:10px; }
+    .topic-copy strong { font-size:clamp(1.55rem,7vw,2rem); }
+  }
+  @media (max-width:360px) {
+    .topic-feature { min-height:300px; }
+    .topic-copy small { font-size:.49rem; letter-spacing:.1em; }
+    .topic-link { grid-template-columns:25px minmax(0,1fr) 18px; gap:8px; }
+  }
+
 </style>
 </head>
 <body>
@@ -121,25 +156,21 @@
   <a class="button" href="#topics">Explore topics ↓</a>
 
   <h2 id="topics">Pick your<br><em>glow up.</em></h2>
-    <div class="category-grid">
-    <a class="card cover-face" href="#face" aria-label="Face and Skin Care — Clear, healthy skin basics">
-      <span><strong>Face and<br>Skin Care</strong><small>01 / THE SELF-CARE EDIT</small></span>
-    </a>
-    <a class="card cover-hair" href="#hair" aria-label="Hair and Beard — Cuts, care and styling">
-      <span><strong>Hair and<br>Beard</strong><small>02 / THE TEXTURE ISSUE</small></span>
-    </a>
-    <a class="card cover-fitness" href="#fitness" aria-label="Body and Fitness — Move, train and recover">
-      <span><strong>Body and<br>Fitness</strong><small>03 / THE MOTION STUDY</small></span>
-    </a>
-    <a class="card cover-grooming" href="#grooming" aria-label="Grooming and Hygiene — Daily habits that count">
-      <span><strong>Grooming and<br>Hygiene</strong><small>04 / THE DAILY RITUAL</small></span>
-    </a>
-    <a class="card cover-style" href="#style" aria-label="Style — Clothes that suit you">
-      <span><strong>Style</strong><small>05 / THE PERSONAL UNIFORM</small></span>
-    </a>
-    <a class="card cover-confidence" href="#confidence" aria-label="Confidence — Carry yourself well">
-      <span><strong>Confidence</strong><small>06 / THE INNER GLOW</small></span>
-    </a>
+    <div class="topic-layout">
+      <a class="topic-feature" href="#confidence" aria-label="Confidence — Carry yourself well">
+        <span class="topic-feature-copy">
+          <small class="topic-feature-kicker">06 / THE INNER GLOW</small>
+          <strong>Confidence.</strong>
+          <span class="topic-feature-note">Carry yourself well. Start from within.</span>
+        </span>
+      </a>
+      <div class="topic-list" aria-label="Explore all guides">
+        <a class="topic-link" href="#face" aria-label="Face and Skin Care — Clear, healthy skin basics"><span class="topic-number">01</span><span class="topic-copy"><strong>Face &amp; Skin Care</strong><small>THE SELF-CARE EDIT</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+        <a class="topic-link" href="#hair" aria-label="Hair and Beard — Cuts, care and styling"><span class="topic-number">02</span><span class="topic-copy"><strong>Hair &amp; Beard</strong><small>THE TEXTURE ISSUE</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+        <a class="topic-link" href="#fitness" aria-label="Body and Fitness — Move, train and recover"><span class="topic-number">03</span><span class="topic-copy"><strong>Body &amp; Fitness</strong><small>THE MOTION STUDY</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+        <a class="topic-link" href="#grooming" aria-label="Grooming and Hygiene — Daily habits that count"><span class="topic-number">04</span><span class="topic-copy"><strong>Grooming &amp; Hygiene</strong><small>THE DAILY RITUAL</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+        <a class="topic-link" href="#style" aria-label="Style — Clothes that suit you"><span class="topic-number">05</span><span class="topic-copy"><strong>Personal Style</strong><small>THE PERSONAL UNIFORM</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 
