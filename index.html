@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="twitter:title" content="Glow Like a Star — Everyday self-care, made simple">
 <meta name="twitter:description" content="Simple, practical guides to self-care, grooming, personal style and confidence.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -25,8 +25,8 @@
   html { min-height: 100%; background: #050711; scroll-behavior: smooth; scroll-padding-top: 1rem; }
   body { position: relative; isolation: isolate; margin: 0; min-height: 100vh; color: #f2f4ff; font-family: "Avenir Next", "Segoe UI", Roboto, sans-serif; background: #050711; overflow-x: hidden; }
   body::before, body::after { content: ""; position: fixed; inset: -35%; z-index: -1; pointer-events: none; filter: blur(65px); opacity: .72; }
-  body::before { background: radial-gradient(ellipse at 20% 28%, #075e67 0, transparent 34%), radial-gradient(ellipse at 72% 24%, #49317d 0, transparent 32%), radial-gradient(ellipse at 54% 75%, #075b54 0, transparent 36%), radial-gradient(ellipse at 90% 80%, #182e73 0, transparent 32%); animation: aurora-drift 22s ease-in-out infinite alternate; }
-  body::after { background: radial-gradient(ellipse at 48% 12%, rgb(49 214 190 / 22%), transparent 32%), radial-gradient(ellipse at 12% 80%, rgb(133 83 222 / 19%), transparent 34%); animation: aurora-drift 30s ease-in-out infinite alternate-reverse; }
+  body::before { background: radial-gradient(ellipse at 20% 28%, #075e67 0, transparent 34%), radial-gradient(ellipse at 72% 24%, #174a69 0, transparent 32%), radial-gradient(ellipse at 54% 75%, #075b54 0, transparent 36%), radial-gradient(ellipse at 90% 80%, #183d59 0, transparent 32%); animation: aurora-drift 22s ease-in-out infinite alternate; }
+  body::after { background: radial-gradient(ellipse at 48% 12%, rgb(49 214 190 / 22%), transparent 32%), radial-gradient(ellipse at 12% 80%, rgb(74 165 194 / 16%), transparent 34%); animation: aurora-drift 30s ease-in-out infinite alternate-reverse; }
   @keyframes aurora-drift { from { transform: translate3d(-3%, -2%, 0) rotate(-5deg) scale(1); } to { transform: translate3d(3%, 2%, 0) rotate(6deg) scale(1.12); } }
   .wrap { width: 86%; max-width: 640px; margin: auto; }
   header { border-bottom: 1px solid rgb(255 255 255 / 10%); padding: 22px 0; backdrop-filter: blur(16px); }
@@ -45,6 +45,10 @@
   h1 { margin: 0; font-size: clamp(3.6rem, 17vw, 6rem); line-height: 0.95; font-weight: 600; letter-spacing: -0.07em; color: #f6f5ff; }
   em { color: #75e8d4; font-family: Georgia, serif; font-weight: 400; }
   .intro { color: #b1bdd0; line-height: 1.8; margin: 28px 0; }
+  .hero-quote { max-width: 760px; font-size: clamp(3rem, 11.5vw, 5.4rem) !important; line-height: .99; letter-spacing: -.075em; font-weight: 700; text-wrap: balance; }
+  .hero-star { color: #8edcff; text-shadow: 0 0 26px rgb(94 194 255 / 28%); }
+  .hero-burn { color: #ffc078; text-shadow: 0 0 26px rgb(255 174 91 / 24%); }
+  @media (max-width: 600px) { .hero-quote { font-size: clamp(2.65rem, 12vw, 4rem) !important; line-height: 1.02; } }
   .button { display: inline-block; background: #e8fff9; color: #071a20; padding: 16px 26px; border-radius: 40px; text-decoration: none; font-weight: 700; font-size: 0.85rem; box-shadow: 0 0 30px rgb(82 229 205 / 18%); transition: transform .25s, box-shadow .25s; }
   .button:hover { transform: translateY(-3px); box-shadow: 0 0 42px rgb(82 229 205 / 32%); }
   h2 { font-size: 2.6rem; line-height: 1; font-weight: 500; letter-spacing: -0.06em; margin: 80px 0 28px; color: #f5f4ff; }
@@ -60,7 +64,7 @@
   footer summary { padding: 14px 0; font-size: 0.9rem; }
   footer details p { padding: 0 0 14px; line-height: 1.7; }
   footer a { color: #70e7d4; overflow-wrap: anywhere; }
-  h1, h2, .logo, .card strong { font-family: "Bricolage Grotesque", "Segoe UI", Roboto, sans-serif; }
+  h1, h2, .logo, .card strong { font-family: "Manrope", "Segoe UI", Roboto, sans-serif; }
   .card { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 245px; padding: 24px; margin-bottom: 18px; overflow: hidden; border: 1px solid rgb(255 255 255 / 17%); border-radius: 18px; color: #fff; text-decoration: none; box-shadow: 0 18px 45px rgb(0 0 0 / 22%); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
   .card::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--art); transition: transform .65s cubic-bezier(.2,.7,.2,1); }
   .card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(4 8 20 / 3%) 5%, rgb(4 8 20 / 18%) 35%, rgb(4 8 20 / 88%) 100%); }
@@ -75,7 +79,7 @@
   .card.cover-hair { --art: radial-gradient(ellipse at 72% 22%, #a6e7d8 0, transparent 20%), radial-gradient(ellipse at 78% 68%, #227d86 0, transparent 38%), linear-gradient(135deg, #101d3b, #315c80 52%, #172b49); }
   .card.cover-fitness { --art: radial-gradient(ellipse at 78% 24%, #ffc77b 0, transparent 21%), radial-gradient(ellipse at 72% 65%, #a34439 0, transparent 40%), linear-gradient(135deg, #321d32, #9b4a43 55%, #e08c5d); }
   .card.cover-grooming { --art: radial-gradient(ellipse at 75% 24%, #c5e2a2 0, transparent 22%), radial-gradient(ellipse at 76% 65%, #367c68 0, transparent 40%), linear-gradient(135deg, #102c32, #356b5d 55%, #9eae79); }
-  .card.cover-style { --art: radial-gradient(ellipse at 76% 22%, #e8c4ff 0, transparent 22%), radial-gradient(ellipse at 75% 68%, #7545a2 0, transparent 40%), linear-gradient(135deg, #20183c, #60417f 55%, #bd83a9); }
+  .card.cover-style { --art: radial-gradient(ellipse at 76% 22%, #d5c7a6 0, transparent 22%), radial-gradient(ellipse at 75% 68%, #647d72 0, transparent 40%), linear-gradient(135deg, #182c32, #526e68 55%, #b29a78); }
   .card.cover-confidence { --art: linear-gradient(180deg, rgb(5 8 20 / 4%) 0%, rgb(5 8 20 / 12%) 34%, rgb(5 8 20 / 82%) 100%), url("confidence.png"); min-height: 285px; border-color: rgb(181 205 255 / 42%); }
   .card.cover-confidence::before { background-image: var(--art); background-position: center, center 42%; background-size: cover, cover; background-repeat: no-repeat, no-repeat; filter: saturate(1.08) contrast(1.04); }
   .card.cover-confidence::after { background: linear-gradient(180deg, rgb(5 8 20 / 2%) 0%, rgb(5 8 20 / 8%) 38%, rgb(5 8 20 / 88%) 100%); }
@@ -108,7 +112,7 @@
 <main class="wrap" id="main-content">
   <div id="home">
   <p class="eyebrow"><span class="dot">●</span> LOOKS · GROOMING · CONFIDENCE</p>
-  <h1 style="font-size:clamp(2.6rem,12vw,4.5rem)">To become a star, you must burn like <em>one.</em></h1>
+  <h1 class="hero-quote">To become a <span class="hero-star">STAR</span>,<br>you must <span class="hero-burn">BURN</span><br>like one.</h1>
   <p class="intro">Simple, science-based tips to help you look after yourself and feel confident.</p>
   <a class="button" href="#topics">Explore topics ↓</a>
 
