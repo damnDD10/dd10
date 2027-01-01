@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="Explore practical, beginner-friendly guides to skin care, hair care, grooming, fitness, personal style and confidence. Simple self-care advice, made clear.">
-<meta name="theme-color" content="#050711">
+<meta name="theme-color" content="#f4f0e8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Glow Like a Star">
 <meta property="og:title" content="Glow Like a Star — Everyday self-care, made simple">
@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="twitter:title" content="Glow Like a Star — Everyday self-care, made simple">
 <meta name="twitter:description" content="Simple, practical guides to self-care, grooming, personal style and confidence.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -150,6 +150,68 @@
   }
   @media (min-width: 700px) { .card { min-height: 280px; } }
   @media (max-width: 480px) { nav { gap: 10px; } nav a { font-size: .68rem; } .logo { font-size: 1.25rem; } }
+
+  /* Editorial aesthetic refresh */
+  :root { color-scheme: light; }
+  html, body { background: #f4f0e8; color: #292820; }
+  body { font-family: "Manrope", "Avenir Next", sans-serif; }
+  body::before, body::after { display: none; }
+  header { background: #f4f0e8; border-bottom: 1px solid #d9d4c9; backdrop-filter: none; }
+  .logo { color: #292820; font-family: Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.055em; }
+  .logo b, .dot { color: #85886c; }
+  nav a { color: #68675d; }
+  nav a:hover { color: #8a765d; }
+  a:focus-visible, summary:focus-visible { outline-color: #85886c; }
+  .eyebrow { color: #777568; letter-spacing: .18em; font-size: .66rem; }
+  h1, h2 { color: #292820; font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.055em; }
+  h1 { line-height: .98; }
+  em { color: #85886c; }
+  .hero-star, .hero-burn { color: #85886c; text-shadow: none; }
+  .intro { color: #66645b; max-width: 490px; }
+  .button { background: #303127; color: #f8f5ee; border-radius: 2px; box-shadow: none; }
+  .button:hover { box-shadow: none; background: #555747; }
+  h2 { font-size: clamp(2.5rem, 9vw, 4rem); }
+  .card { min-height: 265px; border: 0; border-radius: 2px; box-shadow: none; background: #ded8cc; color: #fff; }
+  .card::after { background: linear-gradient(180deg, rgb(25 25 20 / 0%) 10%, rgb(25 25 20 / 12%) 45%, rgb(25 25 20 / 68%) 100%); }
+  .card:hover { transform: translateY(-3px); border-color: transparent; box-shadow: 0 12px 25px rgb(42 39 30 / 12%); }
+  .card strong { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.045em; text-shadow: none; }
+  .card small { color: rgb(255 255 255 / 88%); }
+  .card.cover-face { --art: linear-gradient(135deg,#b9a79a,#88796d 55%,#554b43); }
+  .card.cover-hair { --art: linear-gradient(135deg,#a9b2a5,#65766b 55%,#394a40); }
+  .card.cover-fitness { --art: linear-gradient(135deg,#c9a58c,#a66e57 55%,#694b3f); }
+  .card.cover-grooming { --art: linear-gradient(135deg,#c0c1a8,#858b70 55%,#59634d); }
+  .card.cover-style { --art: linear-gradient(135deg,#c7bca8,#9b8c76 55%,#625b50); }
+  .card:nth-of-type(n)::before { background-image: var(--art); }
+  .card.cover-confidence { border-color: transparent; }
+  .prototype-card { border: 1px solid #d8d1c5; border-radius: 2px; color: #292820; box-shadow: none; background: #e5dfd4; }
+  .prototype-card::after { background: linear-gradient(180deg, transparent 10%, rgb(30 30 24 / 70%) 100%); }
+  .prototype-card strong { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+  .prototype-card:nth-child(1) { --prototype-art: linear-gradient(135deg,#bca99b,#796c61); }
+  .prototype-card:nth-child(2) { --prototype-art: linear-gradient(135deg,#aeb8a9,#697a6d); }
+  .prototype-card:nth-child(3) { --prototype-art: linear-gradient(135deg,#c9ad91,#8d6d58); }
+  details { border: 1px solid #ded8cd; border-radius: 2px; background: #eee9df; backdrop-filter: none; }
+  summary { color: #302f27; }
+  summary::after { color: #85886c; }
+  details p { color: #66645b; }
+  .guide-intro { color: #625f55; }
+  .guide-highlight { border: 1px solid #d6d4c3; border-left: 3px solid #85886c; border-radius: 2px; background: #e9e8dc; color: #424337; }
+  .guide-highlight strong { color: #686d51; }
+  .guide-section { box-shadow: none; border-top: 1px solid #d9d4c9; }
+  .guide-steps strong, .guide-tips strong, .result-card strong, .info-card strong { color: #302f27; }
+  .guide-section > h4 { color: #777b5e; }
+  .result-card, .info-card { border: 1px solid #ded8cd; border-radius: 2px; background: #eee9df; }
+  .result-card h4, .info-card h4 { color: #302f27; }
+  .result-card p, .info-card p { color: #66645b; }
+  .info-card { border-color: #d4d3c1; }
+  .guide-disclaimer { color: #777368; }
+  .back, footer a { color: #777b5e; }
+  footer { border-top: 1px solid #d9d4c9; color: #777368; }
+  footer details, footer details:nth-of-type(n) { border-bottom-color: #d9d4c9; }
+  @media (max-width: 600px) {
+    .card { min-height: 220px; }
+    header { background: #f4f0e8; }
+  }
+
 </style>
 </head>
 <body>
