@@ -232,6 +232,19 @@
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   @media (max-width: 600px) { .header-actions { gap: 10px; } .search-toggle { width: 36px; height: 36px; } .search-panel { position: absolute; } }
 
+
+  .feedback-options { display: flex; flex-wrap: wrap; gap: 9px; padding: 0 0 18px; }
+  .feedback-choice, .feedback-submit { border: 1px solid #bdb9aa; border-radius: 2px; padding: 11px 15px; background: #f7f4ed; color: #35352b; font: 600 .8rem "Manrope", sans-serif; cursor: pointer; }
+  .feedback-choice[aria-pressed="true"] { background: #68734b; border-color: #68734b; color: #fff; }
+  .feedback-form { padding: 4px 0 18px; }
+  .feedback-form[hidden] { display: none; }
+  .feedback-form label { display: block; margin: 15px 0 7px; color: #39392f; font-size: .78rem; font-weight: 700; }
+  .feedback-form textarea, .feedback-form input { display: block; width: 100%; padding: 12px; border: 1px solid #d2ccbf; border-radius: 2px; background: #faf8f2; color: #292820; font: inherit; font-size: .85rem; }
+  .feedback-form textarea { resize: vertical; min-height: 120px; }
+  .feedback-form textarea:focus, .feedback-form input:focus { outline: 2px solid #85886c; outline-offset: 2px; }
+  .feedback-selected { color: #68734b; font-weight: 700; }
+  .feedback-note { margin: 12px 0; font-size: .72rem; line-height: 1.6; }
+  .feedback-submit { background: #303127; border-color: #303127; color: #f8f5ee; }
 </style>
 </head>
 <body>
@@ -508,10 +521,23 @@
     <summary>Privacy</summary>
     <p>We don't ask for personal information on this site. If you email us, we receive your email address and what you send. Our host, GitHub Pages, logs visitors' IP addresses for security. Our font loads from Google Fonts, so Google receives your IP address when the page loads. Contact: <a href="mailto:glowlikeastar.site@gmail.com">glowlikeastar.site@gmail.com</a></p>
   </details>
-  <details>
-    <summary>Complaints &amp; Suggestions</summary>
-    <p>Have feedback, spotted a problem, or want to suggest an improvement? We'd love to hear from you.</p>
-    <p><a href="mailto:glowlikeastar.site@gmail.com?subject=Glow%20Like%20a%20Star%20%E2%80%94%20Feedback">Send a complaint or suggestion ↗</a></p>
+  <details class="feedback-details">
+    <summary>Complaints, Suggestions &amp; Other Feedback</summary>
+    <p>Choose what you'd like to send. Then tell us a little more so we can understand your feedback.</p>
+    <div class="feedback-options" role="group" aria-label="Feedback type">
+      <button type="button" class="feedback-choice" data-feedback="Complaint" aria-pressed="false">Complaint</button>
+      <button type="button" class="feedback-choice" data-feedback="Suggestion" aria-pressed="false">Suggestion</button>
+      <button type="button" class="feedback-choice" data-feedback="Other" aria-pressed="false">Other</button>
+    </div>
+    <form id="feedbackForm" class="feedback-form" hidden>
+      <p class="feedback-selected" id="feedbackSelected"></p>
+      <label for="feedbackDescription">Description</label>
+      <textarea id="feedbackDescription" rows="5" required maxlength="5000" placeholder="Explain your complaint, share your suggestion, or tell us what's on your mind…"></textarea>
+      <label for="feedbackEmail">Your email address</label>
+      <input id="feedbackEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+      <p class="feedback-note">Your email address will be included so we can reply. Your email app will open with the message ready to send.</p>
+      <button class="feedback-submit" type="submit">Continue to email ↗</button>
+    </form>
   </details>
   <p>© Glow Like a Star</p>
 </div></footer>
@@ -571,6 +597,39 @@
   close.addEventListener("click", hideSearch);
   input.addEventListener("input", () => render(input.value));
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !panel.hidden) hideSearch(); });
+})();
+</script>
+
+<script>
+(() => {
+  const choices = [...document.querySelectorAll(".feedback-choice")];
+  const form = document.getElementById("feedbackForm");
+  const selected = document.getElementById("feedbackSelected");
+  const description = document.getElementById("feedbackDescription");
+  const email = document.getElementById("feedbackEmail");
+  if (!choices.length || !form || !selected || !description || !email) return;
+  let type = "";
+  choices.forEach(button => button.addEventListener("click", () => {
+    type = button.dataset.feedback || "";
+    choices.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    selected.textContent = type + " details";
+    description.placeholder = type === "Complaint"
+      ? "Tell us what went wrong and where you noticed it…"
+      : type === "Suggestion"
+        ? "What would you like us to add or improve?"
+        : "What would you like us to know?";
+    form.hidden = false;
+    description.focus();
+  }));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!type || !form.reportValidity()) return;
+    const subject = "Glow Like a Star — " + type;
+    const body = "Feedback type: " + type + "\n\nDescription:\n" + description.value.trim() +
+      "\n\nReply to this email: " + email.value.trim();
+    window.location.href = "mailto:glowlikeastar.site@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
 })();
 </script>
 </body>
