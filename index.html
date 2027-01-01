@@ -213,11 +213,38 @@
     header { background: #f4f0e8; }
   }
 
+
+  /* Compact editorial site search */
+  .header-actions { display: flex; align-items: center; gap: 18px; }
+  .search-toggle, .search-close { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #d9d4c9; border-radius: 50%; background: transparent; color: #555747; cursor: pointer; }
+  .search-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .search-toggle:hover, .search-close:hover { background: #e9e6dc; }
+  .search-panel { position: absolute; z-index: 20; top: 100%; left: 0; width: 100%; padding: 18px 0 22px; border-bottom: 1px solid #d9d4c9; background: #f4f0e8; box-shadow: 0 14px 24px rgb(42 39 30 / 8%); }
+  .search-inner { position: relative; }
+  #siteSearchInput { width: 100%; min-height: 48px; border: 0; border-bottom: 1px solid #b9b6a9; border-radius: 0; padding: 8px 48px 8px 2px; background: transparent; color: #292820; font: 1rem "Manrope", sans-serif; outline-offset: 3px; }
+  #siteSearchInput::placeholder { color: #898679; }
+  .search-close { position: absolute; top: 4px; right: 0; font-size: 1.5rem; font-weight: 300; }
+  .search-results { display: grid; gap: 7px; max-height: min(55vh, 390px); overflow-y: auto; padding-top: 12px; }
+  .search-result { display: block; padding: 12px 14px; border: 1px solid #e0dbd0; background: #eee9df; color: #292820; text-decoration: none; }
+  .search-result:hover { border-color: #85886c; background: #e9e8dc; }
+  .search-result strong { display: block; font: 600 .9rem Georgia, serif; }
+  .search-result span, .search-empty { display: block; margin-top: 4px; color: #706e63; font-size: .72rem; line-height: 1.5; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  @media (max-width: 600px) { .header-actions { gap: 10px; } .search-toggle { width: 36px; height: 36px; } .search-panel { position: absolute; } }
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header><div class="wrap header-inner"><a class="logo" href="#home" aria-label="Glow Like a Star home">glow like a star<b>.</b></a><nav aria-label="Main navigation"><a href="#topics">Topics</a><a href="#hair">Hair guide</a><a href="#confidence">Confidence</a></nav></div></header>
+<header><div class="wrap header-inner"><a class="logo" href="#home" aria-label="Glow Like a Star home">glow like a star<b>.</b></a><div class="header-actions"><nav aria-label="Main navigation"><a href="#topics">Topics</a><a href="#hair">Hair guide</a><a href="#confidence">Confidence</a></nav><button class="search-toggle" id="searchToggle" type="button" aria-label="Open site search" aria-expanded="false" aria-controls="siteSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div></div></header>
+<div class="search-panel" id="siteSearch" hidden>
+  <div class="wrap search-inner">
+    <label class="sr-only" for="siteSearchInput">Search this website</label>
+    <input id="siteSearchInput" type="search" placeholder="Search skincare, hair, grooming..." autocomplete="off">
+    <button class="search-close" id="searchClose" type="button" aria-label="Close search">×</button>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+  </div>
+</div>
 <main class="wrap" id="main-content">
   <div id="home">
   <p class="eyebrow"><span class="dot">●</span> LOOKS · GROOMING · CONFIDENCE</p>
@@ -483,5 +510,63 @@
   </details>
   <p>© Glow Like a Star</p>
 </div></footer>
+
+<script>
+(() => {
+  const toggle = document.getElementById("searchToggle");
+  const panel = document.getElementById("siteSearch");
+  const input = document.getElementById("siteSearchInput");
+  const results = document.getElementById("searchResults");
+  const close = document.getElementById("searchClose");
+  if (!toggle || !panel || !input || !results || !close) return;
+
+  const entries = [...document.querySelectorAll("h1, h2, h3, h4, summary, main p, main li")]
+    .filter(el => el.textContent.trim())
+    .map(el => {
+      const section = el.closest(".subview[id], .view[id], section[id]") || document.getElementById("home");
+      return { title: el.textContent.trim().replace(/\\s+/g, " "), target: section ? section.id : "home", text: el.textContent.trim().replace(/\\s+/g, " ") };
+    });
+
+  function showSearch() {
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    input.focus();
+  }
+  function hideSearch() {
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.focus();
+  }
+  function render(query) {
+    results.replaceChildren();
+    const term = query.trim().toLowerCase();
+    if (!term) return;
+    const matches = entries.filter(item => item.text.toLowerCase().includes(term)).slice(0, 8);
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "search-empty";
+      empty.textContent = "No results found. Try another keyword.";
+      results.append(empty);
+      return;
+    }
+    matches.forEach(item => {
+      const link = document.createElement("a");
+      link.className = "search-result";
+      link.href = "#" + item.target;
+      const title = document.createElement("strong");
+      title.textContent = item.title.length > 72 ? item.title.slice(0, 69) + "…" : item.title;
+      const detail = document.createElement("span");
+      detail.textContent = item.text.length > 120 ? item.text.slice(0, 117) + "…" : item.text;
+      link.append(title, detail);
+      link.addEventListener("click", () => { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); input.value = ""; results.replaceChildren(); });
+      results.append(link);
+    });
+  }
+  toggle.addEventListener("click", () => panel.hidden ? showSearch() : hideSearch());
+  close.addEventListener("click", hideSearch);
+  input.addEventListener("input", () => render(input.value));
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && !panel.hidden) hideSearch(); });
+})();
+</script>
 </body>
 </html>
