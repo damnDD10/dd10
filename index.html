@@ -103,6 +103,26 @@
   .subview h2 { margin-top: 32px; }
   @media (max-width: 480px) { .prototype-grid { gap: 10px; } .prototype-card { min-height: 155px; padding: 14px; } .prototype-card strong { font-size: 1.05rem; } }
 
+  .skin-guide { padding-bottom: 24px; }
+  .skin-guide .eyebrow { margin: 34px 0 16px; }
+  .guide-intro { color: #b8c3d5; line-height: 1.8; margin: 22px 0 34px; }
+  .guide-section { margin: 30px 0; padding: 22px; border: 1px solid rgb(255 255 255 / 11%); border-radius: 16px; background: rgb(17 23 42 / 72%); backdrop-filter: blur(12px); }
+  .guide-heading { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+  .step-number { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 13px; background: rgb(98 234 210 / 13%); color: #75e8d4; font: 800 1rem "Manrope", sans-serif; }
+  .guide-kicker { margin: 0 0 5px; color: #75e8d4; font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
+  .guide-heading h3 { margin: 0; color: #f5f4ff; font: 700 1.35rem/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+  .guide-subtitle { margin: 5px 0 0; color: #9eacc0; font-size: .82rem; }
+  .guide-steps, .guide-tips { margin: 0; padding-left: 22px; color: #c0cada; line-height: 1.7; }
+  .guide-steps li, .guide-tips li { padding-left: 5px; margin: 0 0 12px; }
+  .guide-section > h4 { margin: 22px 0 12px; color: #75e8d4; font: 700 .9rem "Manrope", sans-serif; }
+  .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  .result-card, .info-card { padding: 15px; border: 1px solid rgb(255 255 255 / 9%); border-radius: 12px; background: rgb(255 255 255 / 4%); }
+  .result-card h4, .info-card h4 { margin: 0 0 7px; color: #f2f4ff; font: 700 .88rem "Manrope", sans-serif; }
+  .result-card p, .info-card p { margin: 0; color: #b8c3d5; font-size: .84rem; line-height: 1.65; }
+  .info-card { margin-bottom: 18px; border-color: rgb(117 232 212 / 20%); }
+  .guide-disclaimer { margin: 30px 0 10px; color: #8996aa; font-size: .72rem; line-height: 1.7; }
+  @media (max-width: 520px) { .guide-section { padding: 17px; margin: 22px 0; } .result-grid { grid-template-columns: 1fr; } .guide-heading h3 { font-size: 1.18rem; } }
+
   .view { display: none; min-height: 60vh; scroll-margin-top: 24px; }
   .view:target { display: block; }
   body:has(.view:target) #home { display: none; }
@@ -136,6 +156,9 @@
     <a class="card cover-face" href="#face" aria-label="Face Structure">
       <span><strong>Face<br>Structure</strong></span>
     </a>
+    <a class="card cover-face" href="#skincare" aria-label="Skin Care">
+      <span><strong>Skin<br>Care</strong></span>
+    </a>
     <a class="card cover-hair" href="#hair" aria-label="Hair and Beard — Cuts, care and styling">
       <span><strong>Hair and<br>Beard</strong></span>
     </a>
@@ -164,15 +187,12 @@
     </div>
     <a class="back" href="#topics">← Explore another topic</a>
   </section>
-    <a class="card cover-face" href="#skincare" aria-label="Skin Care">
-      <span><strong>Skin<br>Care</strong></span>
-    </a>
   <!-- Skin Care page -->
   <section class="view" id="skincare">
     <a class="back" href="#topics">← All topics</a>
     <h2>Skin Care</h2>
     <div class="prototype-grid">
-      <a class="prototype-card" href="#skincare-prototype1"><strong>Know your skin type</strong></a>
+      <a class="prototype-card" href="#skincare-prototype1"><strong>Check Your Skin Type</strong></a>
       <a class="prototype-card" href="#skincare-prototype2"><strong>Prototype 2</strong></a>
       <a class="prototype-card" href="#skincare-prototype3"><strong>Prototype 3</strong></a>
     </div>
@@ -239,9 +259,64 @@
     <a class="back" href="#face">← Back to Face Structure</a>
     <h2>Prototype 1</h2>
   </section>
-  <section class="subview" id="skincare-prototype1">
+  <section class="subview skin-guide" id="skincare-prototype1">
     <a class="back" href="#skincare">← Back to Skin Care</a>
-    <h2>Know your skin type</h2>
+    <p class="eyebrow"><span class="dot">●</span> SKIN CARE GUIDE</p>
+    <h2>Check Your<br><em>Skin Type.</em></h2>
+    <p class="guide-intro">Dermatologists may use a Sebumeter to measure surface oil and a Corneometer to estimate skin hydration. At-home checks can help you observe how your skin behaves, but they are only a rough guide—not a diagnosis. Results can change with weather, products and time.</p>
+    <section class="guide-section">
+      <div class="guide-heading"><span class="step-number">01</span><div><p class="guide-kicker">METHOD ONE</p><h3>Wash-and-Wait Method</h3><p class="guide-subtitle">The bare-faced test</p></div></div>
+      <ol class="guide-steps">
+        <li>Cleanse with a gentle, fragrance-free cleanser. A non-foaming formula may feel more comfortable for dry or easily irritated skin.</li>
+        <li>Pat dry with a clean towel. Leave your skin bare—skip toner, serum and moisturiser during this short observation.</li>
+        <li>Wait around 30–60 minutes in a comfortable, moderate-temperature room. If your skin feels uncomfortable, stop and moisturise.</li>
+        <li>Look at your skin in natural light and notice how it feels. Don't rub or repeatedly touch it.</li>
+      </ol>
+      <h4>What you may notice</h4>
+      <div class="result-grid">
+        <article class="result-card"><h4>Normal · balanced</h4><p>Feels comfortable and supple, with little visible shine.</p></article>
+        <article class="result-card"><h4>Dry</h4><p>May feel tight or parched and look dull or slightly flaky.</p></article>
+        <article class="result-card"><h4>Oily</h4><p>Noticeable shine across several areas, sometimes with more visible pores.</p></article>
+        <article class="result-card"><h4>Combination</h4><p>The forehead, nose and chin (T-zone) look shiny, while cheeks or jawline feel normal, tight or dry.</p></article>
+        <article class="result-card"><h4>Sensitive · reactivity trait</h4><p>Skin may become red, warm, itchy or sting easily. Sensitivity can occur with any skin type.</p></article>
+      </div>
+    </section>
+    <section class="guide-section">
+      <div class="guide-heading"><span class="step-number">02</span><div><p class="guide-kicker">METHOD TWO</p><h3>Blotting Paper Test</h3><p class="guide-subtitle">Notice where surface oil appears</p></div></div>
+      <ol class="guide-steps">
+        <li>On bare skin, gently press clean, unpowdered blotting papers against your forehead, nose, chin and both cheeks. You can do this after the wait phase or around midday.</li>
+        <li>Lift each sheet and hold it toward a bright light to see where oil has transferred. Don't rub the paper over your skin.</li>
+      </ol>
+      <div class="result-grid">
+        <article class="result-card"><h4>Little or no oil</h4><p>May suggest dry skin.</p></article>
+        <article class="result-card"><h4>Oil on T-zone only</h4><p>May suggest combination skin.</p></article>
+        <article class="result-card"><h4>Heavy oil on all sheets</h4><p>Including the cheeks, may suggest oily skin.</p></article>
+        <article class="result-card"><h4>Faint, even oil marks</h4><p>May suggest a more balanced skin pattern.</p></article>
+      </div>
+    </section>
+    <section class="guide-section">
+      <div class="guide-heading"><span class="step-number">03</span><div><p class="guide-kicker">METHOD THREE</p><h3>The Pinch Test</h3><p class="guide-subtitle">A rough observation—not a hydration diagnosis</p></div></div>
+      <div class="info-card"><h4>Dry vs. dehydrated</h4><p><strong>Dry skin</strong> generally has less surface oil. <strong>Dehydrated skin</strong> means it may be lacking water. These are not the same thing: skin that tends to be oily can also feel dehydrated.</p></div>
+      <ol class="guide-steps">
+        <li>If you choose to try it, very gently lift a tiny fold of skin on the cheek for a moment, then release. Don't pull hard or repeat the test.</li>
+        <li>Notice how the skin settles, but don't use this alone to decide whether your skin is hydrated. Skin elasticity varies with age and other factors, so this check is not a validated home measurement.</li>
+      </ol>
+      <div class="result-grid">
+        <article class="result-card"><h4>Settles smoothly</h4><p>One possible sign of normal skin recoil, but it does not confirm hydration.</p></article>
+        <article class="result-card"><h4>Slow return or fine creases</h4><p>Can have many causes and does not prove dehydration. If skin feels dry, a gentle moisturiser with ingredients such as glycerin or hyaluronic acid may help support hydration.</p></article>
+      </div>
+    </section>
+    <section class="guide-section">
+      <div class="guide-heading"><span class="step-number">04</span><div><p class="guide-kicker">BEFORE YOU TEST</p><h3>Tips for Accurate Observations</h3></div></div>
+      <ul class="guide-tips">
+        <li>Consider climate and humidity. Skin may feel different in a dry winter compared with warm, humid weather.</li>
+        <li>Skin can change with seasons, age, hormones and the products you use. A single check is only a snapshot.</li>
+        <li>Avoid testing right after harsh scrubs or strong exfoliating products. If you use exfoliating acids (AHA/BHA) or retinoids, follow their directions and don't stop prescribed treatment just to test.</li>
+        <li>Repeat observations on another ordinary day if the result seems unusual. Stop any step that causes discomfort.</li>
+      </ul>
+    </section>
+    <p class="guide-disclaimer">Disclaimer: This guide is for informational and educational purposes only and is not intended as medical advice or a professional diagnosis. We are not dermatologists or healthcare professionals. Results from at-home tests are only a general baseline, can vary based on environment and lifestyle, and may not work for everyone. It is always better to get checked by a qualified professional or dermatologist for accurate, personalized advice—especially if you have persistent skin concerns, severe sensitivity, or a medical skin condition.</p>
+    <a class="back" href="#skincare">← Back to Skin Care</a>
   </section>
   <section class="subview" id="skincare-prototype2">
     <a class="back" href="#skincare">← Back to Skin Care</a>
