@@ -105,7 +105,17 @@
 
   .skin-guide { padding-bottom: 24px; }
   .skin-guide .eyebrow { margin: 34px 0 16px; }
-  .guide-intro { color: #b8c3d5; line-height: 1.8; margin: 22px 0 34px; }
+  .guide-intro { color: #c5cede; line-height: 1.8; margin: 22px 0 18px; font-size: 1rem; }
+  .guide-highlight { margin: 18px 0 30px; padding: 17px 18px; border: 1px solid rgb(117 232 212 / 28%); border-left: 3px solid #75e8d4; border-radius: 13px; background: linear-gradient(110deg, rgb(40 125 119 / 20%), rgb(29 46 75 / 42%)); color: #e5fff9; line-height: 1.7; }
+  .guide-highlight strong { color: #8ff4df; }
+  .guide-section { box-shadow: 0 12px 32px rgb(0 0 0 / 13%); }
+  .guide-section > p, .guide-section > ol, .guide-section > ul { font-size: .94rem; }
+  .guide-steps strong, .guide-tips strong, .result-card strong, .info-card strong { color: #f5f7ff; font-weight: 800; }
+  .guide-steps li::marker, .guide-tips li::marker { color: #75e8d4; font-weight: 800; }
+  .result-card { background: linear-gradient(145deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 2%)); }
+  .result-card h4 { color: #8ff4df; }
+  .mini-label { display: inline-block; margin: 0 0 8px; color: #75e8d4; font-size: .63rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .guide-disclaimer { padding: 16px 18px; border: 1px solid rgb(255 255 255 / 9%); border-radius: 12px; background: rgb(255 255 255 / 3%); }
   .guide-section { margin: 30px 0; padding: 22px; border: 1px solid rgb(255 255 255 / 11%); border-radius: 16px; background: rgb(17 23 42 / 72%); backdrop-filter: blur(12px); }
   .guide-heading { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
   .step-number { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 13px; background: rgb(98 234 210 / 13%); color: #75e8d4; font: 800 1rem "Manrope", sans-serif; }
@@ -263,16 +273,17 @@
     <a class="back" href="#skincare">← Back to Skin Care</a>
     <p class="eyebrow"><span class="dot">●</span> SKIN CARE GUIDE</p>
     <h2>Check Your<br><em>Skin Type.</em></h2>
-    <p class="guide-intro">Dermatologists may use a Sebumeter to measure surface oil and a Corneometer to estimate skin hydration. At-home checks can help you observe how your skin behaves, but they are only a rough guide—not a diagnosis. Results can change with weather, products and time.</p>
+    <p class="guide-intro">Ever wondered why your skin feels shiny in one area and tight in another? Let's figure out its patterns. Dermatologists may use a <strong>Sebumeter</strong> to measure surface oil and a <strong>Corneometer</strong> to estimate hydration. These simple home checks can offer clues—but they're <strong>not a diagnosis</strong>.</p>
+    <div class="guide-highlight"><span class="mini-label">The quick takeaway</span><br><strong>Look for patterns, not perfection.</strong> Your skin can change with weather, products and time, so treat the result as a useful starting point—not a permanent label.</div>
     <section class="guide-section">
-      <div class="guide-heading"><span class="step-number">01</span><div><p class="guide-kicker">METHOD ONE</p><h3>Wash-and-Wait Method</h3><p class="guide-subtitle">The bare-faced test</p></div></div>
+      <div class="guide-heading"><span class="step-number">01</span><div><p class="guide-kicker">METHOD ONE</p><h3>Wash-and-Wait Method</h3><p class="guide-subtitle">A simple way to observe how your skin feels</p></div></div>
       <ol class="guide-steps">
-        <li>Cleanse with a gentle, fragrance-free cleanser. A non-foaming formula may feel more comfortable for dry or easily irritated skin.</li>
-        <li>Pat dry with a clean towel. Leave your skin bare—skip toner, serum and moisturiser during this short observation.</li>
-        <li>Wait around 30–60 minutes in a comfortable, moderate-temperature room. If your skin feels uncomfortable, stop and moisturise.</li>
-        <li>Look at your skin in natural light and notice how it feels. Don't rub or repeatedly touch it.</li>
+        <li><strong>Cleanse:</strong> Use a gentle, fragrance-free cleanser. A non-foaming formula may feel more comfortable for dry or easily irritated skin.</li>
+        <li><strong>Keep it bare:</strong> Pat dry with a clean towel. Skip toner, serum and moisturiser during this short observation.</li>
+        <li><strong>Give it a little time:</strong> Wait around 30–60 minutes in a comfortable room. If your skin feels uncomfortable, stop and moisturise.</li>
+        <li><strong>Observe:</strong> Look in natural light and notice how your skin feels. Don't rub or repeatedly touch it.</li>
       </ol>
-      <h4>What you may notice</h4>
+      <h4>What your skin might be telling you</h4>
       <div class="result-grid">
         <article class="result-card"><h4>Normal · balanced</h4><p>Feels comfortable and supple, with little visible shine.</p></article>
         <article class="result-card"><h4>Dry</h4><p>May feel tight or parched and look dull or slightly flaky.</p></article>
@@ -282,10 +293,10 @@
       </div>
     </section>
     <section class="guide-section">
-      <div class="guide-heading"><span class="step-number">02</span><div><p class="guide-kicker">METHOD TWO</p><h3>Blotting Paper Test</h3><p class="guide-subtitle">Notice where surface oil appears</p></div></div>
+      <div class="guide-heading"><span class="step-number">02</span><div><p class="guide-kicker">METHOD TWO</p><h3>Blotting Paper Test</h3><p class="guide-subtitle">A quick check for where oil shows up</p></div></div>
       <ol class="guide-steps">
-        <li>On bare skin, gently press clean, unpowdered blotting papers against your forehead, nose, chin and both cheeks. You can do this after the wait phase or around midday.</li>
-        <li>Lift each sheet and hold it toward a bright light to see where oil has transferred. Don't rub the paper over your skin.</li>
+        <li><strong>Press, don't rub:</strong> On bare skin, gently press clean, unpowdered blotting papers against your forehead, nose, chin and both cheeks. You can do this after the wait phase or around midday.</li>
+        <li><strong>Check the marks:</strong> Lift each sheet toward a bright light to see where oil has transferred.</li>
       </ol>
       <div class="result-grid">
         <article class="result-card"><h4>Little or no oil</h4><p>May suggest dry skin.</p></article>
@@ -296,10 +307,10 @@
     </section>
     <section class="guide-section">
       <div class="guide-heading"><span class="step-number">03</span><div><p class="guide-kicker">METHOD THREE</p><h3>The Pinch Test</h3><p class="guide-subtitle">A rough observation—not a hydration diagnosis</p></div></div>
-      <div class="info-card"><h4>Dry vs. dehydrated</h4><p><strong>Dry skin</strong> generally has less surface oil. <strong>Dehydrated skin</strong> means it may be lacking water. These are not the same thing: skin that tends to be oily can also feel dehydrated.</p></div>
+      <div class="info-card"><span class="mini-label">First, know the difference</span><h4>Dry vs. dehydrated</h4><p><strong>Dry skin</strong> generally has less surface oil. <strong>Dehydrated skin</strong> means it may be lacking water. These are not the same thing: skin that tends to be oily can also feel dehydrated.</p></div>
       <ol class="guide-steps">
-        <li>If you choose to try it, very gently lift a tiny fold of skin on the cheek for a moment, then release. Don't pull hard or repeat the test.</li>
-        <li>Notice how the skin settles, but don't use this alone to decide whether your skin is hydrated. Skin elasticity varies with age and other factors, so this check is not a validated home measurement.</li>
+        <li><strong>Be gentle:</strong> If you choose to try it, lightly lift a tiny fold of cheek skin for a moment, then release. Don't pull hard or repeat the test.</li>
+        <li><strong>Keep it in perspective:</strong> Notice how the skin settles, but don't use this alone to decide whether your skin is hydrated. Elasticity varies, so this is not a validated home measurement.</li>
       </ol>
       <div class="result-grid">
         <article class="result-card"><h4>Settles smoothly</h4><p>One possible sign of normal skin recoil, but it does not confirm hydration.</p></article>
@@ -309,10 +320,10 @@
     <section class="guide-section">
       <div class="guide-heading"><span class="step-number">04</span><div><p class="guide-kicker">BEFORE YOU TEST</p><h3>Tips for Accurate Observations</h3></div></div>
       <ul class="guide-tips">
-        <li>Consider climate and humidity. Skin may feel different in a dry winter compared with warm, humid weather.</li>
-        <li>Skin can change with seasons, age, hormones and the products you use. A single check is only a snapshot.</li>
-        <li>Avoid testing right after harsh scrubs or strong exfoliating products. If you use exfoliating acids (AHA/BHA) or retinoids, follow their directions and don't stop prescribed treatment just to test.</li>
-        <li>Repeat observations on another ordinary day if the result seems unusual. Stop any step that causes discomfort.</li>
+        <li><strong>Weather matters:</strong> Skin may feel different in a dry winter compared with warm, humid weather.</li>
+        <li><strong>One day isn't the whole story:</strong> Skin can change with seasons, age, hormones and the products you use.</li>
+        <li><strong>Choose a calm day:</strong> Avoid testing right after harsh scrubs or strong exfoliating products. Follow product directions and don't stop prescribed treatment just to test.</li>
+        <li><strong>Compare gently:</strong> Repeat observations on another ordinary day if the result seems unusual. Stop any step that causes discomfort.</li>
       </ul>
     </section>
     <p class="guide-disclaimer">Disclaimer: This guide is for informational and educational purposes only and is not intended as medical advice or a professional diagnosis. We are not dermatologists or healthcare professionals. Results from at-home tests are only a general baseline, can vary based on environment and lifestyle, and may not work for everyone. It is always better to get checked by a qualified professional or dermatologist for accurate, personalized advice—especially if you have persistent skin concerns, severe sensitivity, or a medical skin condition.</p>
