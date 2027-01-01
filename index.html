@@ -87,6 +87,22 @@
   .card.cover-confidence small { display: inline-block; padding: 7px 10px; border: 1px solid rgb(255 255 255 / 34%); border-radius: 999px; background: rgb(8 13 30 / 30%); backdrop-filter: blur(8px); font-size: .65rem; letter-spacing: .12em; }
   .card.cover-confidence:hover { border-color: rgb(190 218 255 / 85%); box-shadow: 0 25px 60px rgb(0 0 0 / 38%), 0 0 34px rgb(103 151 255 / 18%); }
   .card:nth-of-type(n)::before { background-image: var(--art), repeating-linear-gradient(125deg, transparent 0 34px, rgb(255 255 255 / 5%) 35px 36px, transparent 37px 72px); }
+
+  .prototype-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 28px 0 36px; }
+  .prototype-card { position: relative; display: flex; min-height: 190px; align-items: flex-end; overflow: hidden; padding: 18px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 16px; color: #fff; text-decoration: none; background: var(--prototype-art); box-shadow: 0 14px 35px rgb(0 0 0 / 24%); transition: transform .25s ease, border-color .25s ease; }
+  .prototype-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 15%, rgb(3 7 18 / 78%) 100%); }
+  .prototype-card:hover { transform: translateY(-4px); border-color: #75e8d4; }
+  .prototype-card strong { position: relative; z-index: 1; font-family: "Manrope", sans-serif; font-size: 1.25rem; letter-spacing: -.04em; }
+  .prototype-card:nth-child(1) { --prototype-art: radial-gradient(circle at 75% 22%, #eaa5a5, transparent 34%), linear-gradient(135deg,#20214c,#8d416b); }
+  .prototype-card:nth-child(2) { --prototype-art: radial-gradient(circle at 25% 25%, #9de7d8, transparent 35%), linear-gradient(135deg,#12364a,#326d76); }
+  .prototype-card:nth-child(3) { --prototype-art: radial-gradient(circle at 75% 20%, #f3c27f, transparent 34%), linear-gradient(135deg,#38223b,#9c554b); }
+  .subview { display: none; min-height: 60vh; scroll-margin-top: 24px; }
+  .subview:target { display: block; }
+  body:has(.subview:target) .view { display: none; }
+  body:has(.subview:target) #home { display: none; }
+  .subview h2 { margin-top: 32px; }
+  @media (max-width: 480px) { .prototype-grid { gap: 10px; } .prototype-card { min-height: 155px; padding: 14px; } .prototype-card strong { font-size: 1.05rem; } }
+
   .view { display: none; min-height: 60vh; scroll-margin-top: 24px; }
   .view:target { display: block; }
   body:has(.view:target) #home { display: none; }
@@ -141,37 +157,141 @@
   <section class="view" id="face">
     <a class="back" href="#topics">← All topics</a>
     <h2>Face and Skin Care</h2>
+<div class="prototype-grid">
+      <a class="prototype-card" href="#face-prototype1"><strong>Prototype 1</strong></a>
+      <a class="prototype-card" href="#face-prototype2"><strong>Prototype 2</strong></a>
+      <a class="prototype-card" href="#face-prototype3"><strong>Prototype 3</strong></a>
+    </div>
     <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Hair and Beard page -->
   <section class="view" id="hair">
     <a class="back" href="#topics">← All topics</a>
     <h2>Hair and<br><em>Beard.</em></h2>
+<div class="prototype-grid">
+      <a class="prototype-card" href="#hair-prototype1"><strong>Prototype 1</strong></a>
+      <a class="prototype-card" href="#hair-prototype2"><strong>Prototype 2</strong></a>
+      <a class="prototype-card" href="#hair-prototype3"><strong>Prototype 3</strong></a>
+    </div>
     <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Body and Fitness page -->
   <section class="view" id="fitness">
     <a class="back" href="#topics">← All topics</a>
     <h2>Body and Fitness</h2>
+<div class="prototype-grid">
+      <a class="prototype-card" href="#fitness-prototype1"><strong>Prototype 1</strong></a>
+      <a class="prototype-card" href="#fitness-prototype2"><strong>Prototype 2</strong></a>
+      <a class="prototype-card" href="#fitness-prototype3"><strong>Prototype 3</strong></a>
+    </div>
     <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Grooming and Hygiene page -->
   <section class="view" id="grooming">
     <a class="back" href="#topics">← All topics</a>
     <h2>Grooming and Hygiene</h2>
+<div class="prototype-grid">
+      <a class="prototype-card" href="#grooming-prototype1"><strong>Prototype 1</strong></a>
+      <a class="prototype-card" href="#grooming-prototype2"><strong>Prototype 2</strong></a>
+      <a class="prototype-card" href="#grooming-prototype3"><strong>Prototype 3</strong></a>
+    </div>
     <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Style page -->
   <section class="view" id="style">
     <a class="back" href="#topics">← All topics</a>
     <h2>Style</h2>
+<div class="prototype-grid">
+      <a class="prototype-card" href="#style-prototype1"><strong>Prototype 1</strong></a>
+      <a class="prototype-card" href="#style-prototype2"><strong>Prototype 2</strong></a>
+      <a class="prototype-card" href="#style-prototype3"><strong>Prototype 3</strong></a>
+    </div>
     <a class="back" href="#topics">← Explore another topic</a>
   </section>
   <!-- Confidence page -->
   <section class="view" id="confidence">
     <a class="back" href="#topics">← All topics</a>
     <h2>Confidence</h2>
+<div class="prototype-grid">
+      <a class="prototype-card" href="#confidence-prototype1"><strong>Prototype 1</strong></a>
+      <a class="prototype-card" href="#confidence-prototype2"><strong>Prototype 2</strong></a>
+      <a class="prototype-card" href="#confidence-prototype3"><strong>Prototype 3</strong></a>
+    </div>
     <a class="back" href="#topics">← Explore another topic</a>
+  </section>
+
+  <!-- Placeholder pages for the three album-style cards in each category -->
+  <section class="subview" id="face-prototype1">
+    <a class="back" href="#face">← Back to Face and Skin Care</a>
+    <h2>Prototype 1</h2>
+  </section>
+  <section class="subview" id="face-prototype2">
+    <a class="back" href="#face">← Back to Face and Skin Care</a>
+    <h2>Prototype 2</h2>
+  </section>
+  <section class="subview" id="face-prototype3">
+    <a class="back" href="#face">← Back to Face and Skin Care</a>
+    <h2>Prototype 3</h2>
+  </section>
+  <section class="subview" id="hair-prototype1">
+    <a class="back" href="#hair">← Back to Hair and Beard</a>
+    <h2>Prototype 1</h2>
+  </section>
+  <section class="subview" id="hair-prototype2">
+    <a class="back" href="#hair">← Back to Hair and Beard</a>
+    <h2>Prototype 2</h2>
+  </section>
+  <section class="subview" id="hair-prototype3">
+    <a class="back" href="#hair">← Back to Hair and Beard</a>
+    <h2>Prototype 3</h2>
+  </section>
+  <section class="subview" id="fitness-prototype1">
+    <a class="back" href="#fitness">← Back to Body and Fitness</a>
+    <h2>Prototype 1</h2>
+  </section>
+  <section class="subview" id="fitness-prototype2">
+    <a class="back" href="#fitness">← Back to Body and Fitness</a>
+    <h2>Prototype 2</h2>
+  </section>
+  <section class="subview" id="fitness-prototype3">
+    <a class="back" href="#fitness">← Back to Body and Fitness</a>
+    <h2>Prototype 3</h2>
+  </section>
+  <section class="subview" id="grooming-prototype1">
+    <a class="back" href="#grooming">← Back to Grooming and Hygiene</a>
+    <h2>Prototype 1</h2>
+  </section>
+  <section class="subview" id="grooming-prototype2">
+    <a class="back" href="#grooming">← Back to Grooming and Hygiene</a>
+    <h2>Prototype 2</h2>
+  </section>
+  <section class="subview" id="grooming-prototype3">
+    <a class="back" href="#grooming">← Back to Grooming and Hygiene</a>
+    <h2>Prototype 3</h2>
+  </section>
+  <section class="subview" id="style-prototype1">
+    <a class="back" href="#style">← Back to Style</a>
+    <h2>Prototype 1</h2>
+  </section>
+  <section class="subview" id="style-prototype2">
+    <a class="back" href="#style">← Back to Style</a>
+    <h2>Prototype 2</h2>
+  </section>
+  <section class="subview" id="style-prototype3">
+    <a class="back" href="#style">← Back to Style</a>
+    <h2>Prototype 3</h2>
+  </section>
+  <section class="subview" id="confidence-prototype1">
+    <a class="back" href="#confidence">← Back to Confidence</a>
+    <h2>Prototype 1</h2>
+  </section>
+  <section class="subview" id="confidence-prototype2">
+    <a class="back" href="#confidence">← Back to Confidence</a>
+    <h2>Prototype 2</h2>
+  </section>
+  <section class="subview" id="confidence-prototype3">
+    <a class="back" href="#confidence">← Back to Confidence</a>
+    <h2>Prototype 3</h2>
   </section>
 </main>
 <footer><div class="wrap">
