@@ -512,6 +512,60 @@
     .card, .card::before, .button { transition: none !important; }
   }
 
+
+  /* Responsive desktop and wide-screen composition */
+  .desktop-hero-art { display:none; }
+  .topic-grid { display:grid; grid-template-columns:1fr; gap:0; }
+  @media (min-width: 760px) {
+    .wrap { width:min(88%, 1180px); max-width:1180px; }
+    header { padding:20px 0; }
+    .header-inner { gap:32px; }
+    .logo { font-size:1.65rem; }
+    nav { gap:clamp(22px, 3vw, 42px); }
+    nav a { font-size:.82rem; }
+    .desktop-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); align-items:center; gap:clamp(38px,7vw,100px); min-height:560px; padding:56px 0 72px; }
+    .desktop-hero-copy { max-width:650px; }
+    .desktop-hero .eyebrow { margin:0 0 28px; }
+    .desktop-hero .hero-quote { font-size:clamp(4rem,7.2vw,6.8rem) !important; line-height:.98; }
+    .desktop-hero .intro { max-width:480px; font-size:1.05rem; }
+    .desktop-hero .hero-note { max-width:480px; }
+    .desktop-hero-art { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; min-height:390px; padding:clamp(32px,5vw,70px); background:linear-gradient(145deg,#e6e1d5,#d5d4c3 55%,#bfc4ad); color:#45483a; position:relative; overflow:hidden; }
+    .desktop-hero-art::before { content:""; position:absolute; width:390px; height:390px; border:1px solid rgb(92 99 70 / 28%); border-radius:50%; right:-100px; top:-100px; box-shadow:0 0 0 38px rgb(92 99 70 / 5%),0 0 0 78px rgb(92 99 70 / 5%); }
+    .desktop-hero-art span { position:relative; font:500 clamp(4rem,8vw,7rem)/.9 Georgia,serif; letter-spacing:-.08em; }
+    .desktop-hero-art i { position:relative; margin-top:12px; font:italic clamp(2rem,4vw,3.5rem) Georgia,serif; color:#747a59; }
+    .desktop-hero-art small { position:relative; margin-top:52px; font-size:.62rem; letter-spacing:.17em; color:#686b58; }
+    .topics-heading { margin:28px 0 30px; font-size:clamp(3rem,5vw,4.5rem); }
+    .topic-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-bottom:40px; }
+    .topic-grid .card { min-height:300px; margin:0; padding:26px; }
+    .topic-grid .card strong { font-size:clamp(2rem,3vw,3rem); }
+    .topic-grid .card.cover-confidence { grid-column:span 2; min-height:300px; }
+    .prototype-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .prototype-card { min-height:250px; padding:24px; }
+    .view, .subview { max-width:960px; margin-inline:auto; }
+    .view h2, .subview h2 { font-size:clamp(3rem,5vw,4.5rem); }
+    .guide-section { padding:30px; }
+    .result-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    footer { margin-top:100px; padding:42px 0 54px; }
+    footer .wrap { display:grid; grid-template-columns:1fr 1fr; column-gap:60px; align-items:start; }
+    footer h2, footer .footer-disclaimer, footer > .wrap > p:last-child { grid-column:1 / -1; }
+  }
+  @media (min-width: 1200px) {
+    .topic-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+    .topic-grid .card { min-height:320px; }
+    .topic-grid .card.cover-confidence { grid-column:span 2; }
+  }
+  @media (min-width: 760px) and (max-width: 900px) {
+    .desktop-hero { min-height:480px; gap:28px; }
+    .desktop-hero .hero-quote { font-size:clamp(3.5rem,7vw,4.5rem) !important; }
+    .desktop-hero-art { min-height:320px; }
+  }
+  @media (max-width: 759px) {
+    .desktop-hero { display:block; }
+    .desktop-hero-art { display:none; }
+    .topic-grid { display:block; }
+    .topics-heading { margin-top:80px; }
+  }
+
 </style>
 </head>
 <body>
@@ -527,34 +581,26 @@
 </div>
 <main class="wrap" id="main-content">
   <div id="home">
-  <p class="eyebrow"><span class="dot">●</span> LOOKS · GROOMING · CONFIDENCE</p>
-  <h1 class="hero-quote">To become a <span class="hero-star">STAR</span>,<br>you must <span class="hero-burn">BURN</span><br>like one.</h1>
-  <p class="intro">Simple, science-based tips to help you look after yourself and feel confident.</p>
-  <p class="hero-note">A friendly educational guide to everyday self-care — not a substitute for professional dermatological care.</p>
-  <a class="button" href="#topics">Explore topics ↓</a>
-
-  <h2 id="topics">Pick your<br><em>glow up.</em></h2>
-    <a class="card cover-face" href="#face" aria-label="Face Structure">
-      <span><strong>Face<br>Structure</strong></span>
-    </a>
-    <a class="card cover-face cover-skin" href="#skincare" aria-label="Skin Care">
-      <span><strong>Skin<br>Care</strong></span>
-    </a>
-    <a class="card cover-hair" href="#hair" aria-label="Hair and Beard — Cuts, care and styling">
-      <span><strong>Hair and<br>Beard</strong></span>
-    </a>
-    <a class="card cover-fitness" href="#fitness" aria-label="Body and Fitness — Move, train and recover">
-      <span><strong>Body and<br>Fitness</strong></span>
-    </a>
-    <a class="card cover-grooming" href="#grooming" aria-label="Grooming and Hygiene — Daily habits that count">
-      <span><strong>Grooming and<br>Hygiene</strong></span>
-    </a>
-    <a class="card cover-style" href="#style" aria-label="Style — Clothes that suit you">
-      <span><strong>Style</strong></span>
-    </a>
-    <a class="card cover-confidence" href="#confidence" aria-label="Confidence — Carry yourself well">
-      <span><strong>Confidence</strong></span>
-    </a>
+  <section class="desktop-hero" aria-labelledby="hero-title">
+    <div class="desktop-hero-copy">
+      <p class="eyebrow"><span class="dot">●</span> LOOKS · GROOMING · CONFIDENCE</p>
+      <h1 class="hero-quote" id="hero-title">To become a <span class="hero-star">STAR</span>,<br>you must <span class="hero-burn">BURN</span><br>like one.</h1>
+      <p class="intro">Simple, science-based tips to help you look after yourself and feel confident.</p>
+      <p class="hero-note">A friendly educational guide to everyday self-care — not a substitute for professional dermatological care.</p>
+      <a class="button" href="#topics">Explore topics ↓</a>
+    </div>
+    <div class="desktop-hero-art" aria-hidden="true"><span>GLOW</span><i>like a star.</i><small>EVERYDAY SELF-CARE · MADE SIMPLE</small></div>
+  </section>
+  <h2 id="topics" class="topics-heading">Pick your<br><em>glow up.</em></h2>
+  <div class="topic-grid">
+    <a class="card cover-face" href="#face" aria-label="Face Structure"><span><strong>Face<br>Structure</strong></span></a>
+    <a class="card cover-face cover-skin" href="#skincare" aria-label="Skin Care"><span><strong>Skin<br>Care</strong></span></a>
+    <a class="card cover-hair" href="#hair" aria-label="Hair and Beard — Cuts, care and styling"><span><strong>Hair and<br>Beard</strong></span></a>
+    <a class="card cover-fitness" href="#fitness" aria-label="Body and Fitness — Move, train and recover"><span><strong>Body and<br>Fitness</strong></span></a>
+    <a class="card cover-grooming" href="#grooming" aria-label="Grooming and Hygiene — Daily habits that count"><span><strong>Grooming and<br>Hygiene</strong></span></a>
+    <a class="card cover-style" href="#style" aria-label="Style — Clothes that suit you"><span><strong>Style</strong></span></a>
+    <a class="card cover-confidence" href="#confidence" aria-label="Confidence — Carry yourself well"><span><strong>Confidence</strong></span></a>
+  </div>
   </div>
 
   <!-- Face Structure page -->
