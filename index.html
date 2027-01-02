@@ -214,6 +214,125 @@
   }
 
 
+  /* Accessible warm-editorial skin guide palette and layout */
+  :root {
+    --bg-page: #f6f2ea;
+    --bg-surface: #efeae0;
+    --bg-card-dark: #2b303a;
+    --bg-tile-light: #f6f2ea;
+    --bg-callout: #e6e8df;
+    --text-primary: #1c1b18;
+    --text-muted: #5a564e;
+    --text-on-dark: #f4f1ea;
+    --text-on-dark-muted: #c7cdd6;
+    --accent-primary: #1f6f68;
+    --border-light: #d8d1c5;
+    --border-dark: #434a56;
+  }
+
+  html, body { background: var(--bg-page); color: var(--text-primary); }
+  header { background: var(--bg-page); border-bottom-color: var(--border-light); }
+  nav a { min-height: 44px; padding-inline: 6px; color: var(--text-muted); }
+  nav a:hover { color: var(--accent-primary); }
+  .search-toggle { min-width: 44px; min-height: 44px; width: 44px; height: 44px; color: var(--text-primary); }
+
+  .skin-guide { color: var(--text-primary); }
+  .skin-guide .eyebrow {
+    margin-left: 0;
+    color: var(--text-muted);
+  }
+  .skin-guide > .back { color: var(--text-muted); min-height: 44px; display: inline-flex; align-items: center; }
+  .skin-guide .guide-intro { color: var(--text-muted); }
+  .skin-guide .guide-highlight {
+    background: var(--bg-callout);
+    border: 1px solid var(--border-light);
+    border-left: 3px solid var(--accent-primary);
+    color: var(--text-primary);
+  }
+  .skin-guide .guide-highlight .mini-label,
+  .skin-guide .guide-highlight strong { color: var(--text-primary); }
+
+  .skin-guide > .guide-method-card:first-of-type,
+  .skin-guide > .guide-method-card:nth-of-type(2) {
+    padding: 24px 22px 28px;
+    border: 1px solid var(--border-dark);
+    border-radius: 18px;
+    background: var(--bg-card-dark);
+    color: var(--text-on-dark);
+    box-shadow: none;
+  }
+  .skin-guide > .guide-method-card:first-of-type .step-number,
+  .skin-guide > .guide-method-card:nth-of-type(2) .step-number {
+    background: var(--accent-primary);
+    color: #ffffff;
+  }
+  .skin-guide > .guide-method-card:first-of-type .guide-kicker,
+  .skin-guide > .guide-method-card:nth-of-type(2) .guide-kicker,
+  .skin-guide > .guide-method-card:first-of-type .guide-subtitle,
+  .skin-guide > .guide-method-card:nth-of-type(2) .guide-subtitle,
+  .skin-guide > .guide-method-card:first-of-type > h4,
+  .skin-guide > .guide-method-card:nth-of-type(2) > h4 {
+    color: var(--text-on-dark-muted);
+  }
+  .skin-guide > .guide-method-card:first-of-type .guide-heading h3,
+  .skin-guide > .guide-method-card:nth-of-type(2) .guide-heading h3,
+  .skin-guide > .guide-method-card:first-of-type .guide-steps,
+  .skin-guide > .guide-method-card:nth-of-type(2) .guide-steps {
+    color: var(--text-on-dark);
+  }
+  .skin-guide > .guide-method-card:first-of-type .guide-steps strong,
+  .skin-guide > .guide-method-card:nth-of-type(2) .guide-steps strong { color: #ffffff; }
+  .skin-guide > .guide-method-card:first-of-type .result-grid,
+  .skin-guide > .guide-method-card:nth-of-type(2) .result-grid { gap: 10px; }
+  .skin-guide > .guide-method-card:first-of-type .result-card,
+  .skin-guide > .guide-method-card:nth-of-type(2) .result-card {
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-tile-light);
+    color: var(--text-primary);
+  }
+  .skin-guide > .guide-method-card:first-of-type .result-card h4,
+  .skin-guide > .guide-method-card:nth-of-type(2) .result-card h4 { color: var(--text-primary); }
+  .skin-guide > .guide-method-card:first-of-type .result-card p,
+  .skin-guide > .guide-method-card:nth-of-type(2) .result-card p { color: var(--text-muted); }
+  .skin-guide > .guide-method-card:first-of-type .result-card--wide { grid-column: 1 / -1; }
+  .skin-guide .blotting-note {
+    margin: 2px 0 0;
+    color: var(--text-on-dark-muted);
+    font-size: .82rem;
+    line-height: 1.6;
+  }
+  .skin-guide .guide-disclaimer {
+    margin: 30px 0 10px;
+    padding: 14px 16px;
+    border: 0;
+    border-left: 3px solid var(--accent-primary);
+    border-radius: 0;
+    background: var(--bg-callout);
+    color: var(--text-primary);
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 380px) {
+    .header-inner { gap: 6px; }
+    .header-actions { gap: 3px; }
+    .logo { font-size: .98rem; letter-spacing: -.06em; white-space: nowrap; }
+    nav { gap: 0; }
+    nav a { padding-inline: 3px; font-size: .57rem; white-space: nowrap; }
+    .search-toggle { min-width: 44px; width: 44px; }
+  }
+  @media (max-width: 520px) {
+    .skin-guide > .guide-method-card:first-of-type,
+    .skin-guide > .guide-method-card:nth-of-type(2) { padding: 20px 17px 25px; }
+    .skin-guide > .guide-method-card .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skin-guide > .guide-method-card:first-of-type .result-card--wide { grid-column: 1 / -1; }
+  }
+  @media (max-width: 360px) {
+    .skin-guide > .guide-method-card .result-grid { grid-template-columns: 1fr; }
+    .skin-guide > .guide-method-card:first-of-type .result-card--wide { grid-column: auto; }
+  }
+
+
   /* Compact editorial site search */
   .header-actions { display: flex; align-items: center; gap: 18px; }
   .search-toggle, .search-close { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #d9d4c9; border-radius: 50%; background: transparent; color: #555747; cursor: pointer; }
@@ -378,7 +497,7 @@
     <h2>Check Your<br><em>Skin Type.</em></h2>
     <p class="guide-intro">Ever wondered why your skin feels shiny in one area and tight in another? Let's figure out its patterns. Dermatologists may use a <strong>Sebumeter</strong> to measure surface oil and a <strong>Corneometer</strong> to estimate hydration. These simple home checks can offer clues—but they're <strong>not a diagnosis</strong>.</p>
     <div class="guide-highlight"><span class="mini-label">The quick takeaway</span><br><strong>Look for patterns, not perfection.</strong> Your skin can change with weather, products and time, so treat the result as a useful starting point—not a permanent label.</div>
-    <section class="guide-section">
+    <section class="guide-section guide-method-card">
       <div class="guide-heading"><span class="step-number">01</span><div><p class="guide-kicker">METHOD ONE</p><h3>Wash-and-Wait Method</h3><p class="guide-subtitle">A simple way to observe how your skin feels</p></div></div>
       <ol class="guide-steps">
         <li><strong>Cleanse:</strong> Use a gentle, fragrance-free cleanser. A non-foaming formula may feel more comfortable for dry or easily irritated skin.</li>
@@ -392,15 +511,16 @@
         <article class="result-card"><h4>Dry</h4><p>May feel tight or parched and look dull or slightly flaky.</p></article>
         <article class="result-card"><h4>Oily</h4><p>Noticeable shine across several areas, sometimes with more visible pores.</p></article>
         <article class="result-card"><h4>Combination</h4><p>The forehead, nose and chin (T-zone) look shiny, while cheeks or jawline feel normal, tight or dry.</p></article>
-        <article class="result-card"><h4>Sensitive · reactivity trait</h4><p>Skin may become red, warm, itchy or sting easily. Sensitivity can occur with any skin type.</p></article>
+        <article class="result-card result-card--wide"><h4>Sensitive · reactivity trait</h4><p>Skin may become red, warm, itchy or sting easily. Sensitivity can occur with any skin type.</p></article>
       </div>
     </section>
-    <section class="guide-section">
+    <section class="guide-section guide-method-card">
       <div class="guide-heading"><span class="step-number">02</span><div><p class="guide-kicker">METHOD TWO</p><h3>Blotting Paper Test</h3><p class="guide-subtitle">A quick check for where oil shows up</p></div></div>
       <ol class="guide-steps">
         <li><strong>Press, don't rub:</strong> On bare skin, gently press clean, unpowdered blotting papers against your forehead, nose, chin and both cheeks. You can do this after the wait phase or around midday.</li>
         <li><strong>Check the marks:</strong> Lift each sheet toward a bright light to see where oil has transferred.</li>
       </ol>
+      <p class="blotting-note">Treat blotting results as a snapshot, not a final label.</p>
       <div class="result-grid">
         <article class="result-card"><h4>Little or no oil</h4><p>May suggest dry skin.</p></article>
         <article class="result-card"><h4>Oil on T-zone only</h4><p>May suggest combination skin.</p></article>
@@ -429,7 +549,7 @@
         <li><strong>Compare gently:</strong> Repeat observations on another ordinary day if the result seems unusual. Stop any step that causes discomfort.</li>
       </ul>
     </section>
-    <p class="guide-disclaimer">Disclaimer: This guide is for informational and educational purposes only and is not intended as medical advice or a professional diagnosis. We are not dermatologists or healthcare professionals. Results from at-home tests are only a general baseline, can vary based on environment and lifestyle, and may not work for everyone. It is always better to get checked by a qualified professional or dermatologist for accurate, personalized advice—especially if you have persistent skin concerns, severe sensitivity, or a medical skin condition.</p>
+    <div class="guide-disclaimer" role="note">Informational guide only: Home observations and blotting tests are not medical or dermatological diagnoses. Consult a qualified professional for persistent irritation, rashes, or treatment plans.</div>
     <a class="back" href="#skincare">← Back to Skin Care</a>
   </section>
   <section class="subview" id="skincare-prototype2">
