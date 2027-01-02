@@ -637,6 +637,30 @@
     .topics-heading { margin-top:80px; }
   }
 
+
+  /* Skincare routine guide: type-specific cards and source links */
+  .routine-guide > .guide-method-card:nth-of-type(3) .result-card strong {
+    color: var(--text-primary);
+  }
+  .routine-guide .routine-sources { margin-top: 18px; }
+  .routine-guide .routine-source-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: var(--text-on-dark-muted);
+    font-size: .82rem;
+  }
+  .routine-guide .routine-source-list a {
+    color: var(--text-on-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .routine-guide .routine-source-list a:hover { color: var(--text-on-dark-muted); }
+  @media (max-width: 520px) {
+    .routine-guide > .guide-method-card:nth-of-type(3) .routine-type-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -691,7 +715,7 @@
     <h2>Skin Care</h2>
     <div class="prototype-grid">
       <a class="prototype-card" href="#skincare-prototype1"><strong>Check Your Skin Type</strong></a>
-      <a class="prototype-card" href="#skincare-prototype2"><strong>Prototype 2</strong></a>
+      <a class="prototype-card" href="#skincare-prototype2"><strong>Skincare Routine</strong></a>
       <a class="prototype-card" href="#skincare-prototype3"><strong>Prototype 3</strong></a>
     </div>
     <a class="back" href="#topics">← Explore another topic</a>
@@ -818,9 +842,66 @@
     <div class="guide-disclaimer" role="note">Informational guide only: Home observations and blotting tests are not medical or dermatological diagnoses. Consult a qualified professional for persistent irritation, rashes, or treatment plans.</div>
     <a class="back" href="#skincare">← Back to Skin Care</a>
   </section>
-  <section class="subview" id="skincare-prototype2">
+  <section class="subview skin-guide routine-guide" id="skincare-prototype2">
     <a class="back" href="#skincare">← Back to Skin Care</a>
-    <h2>Prototype 2</h2>
+    <p class="eyebrow"><span class="dot">●</span> SKIN CARE GUIDE</p>
+    <h2>Your Skincare<br><em>Routine.</em></h2>
+    <p class="guide-intro">A simple skincare routine according to your skin type. Start with gentle cleansing, moisturising and daily sun protection, then adjust the texture of your products to what feels comfortable. You do not need a ten-step routine or a shelf full of products.</p>
+    <div class="guide-highlight"><span class="mini-label">The simple rule</span><br><strong>Cleanse. Moisturise. Protect.</strong> Consistency and comfort matter more than complicated routines. These are general starting points—not a prescription for your skin.</div>
+
+    <section class="guide-section guide-method-card">
+      <div class="guide-heading"><span class="step-number">01</span><div><p class="guide-kicker">EVERY MORNING</p><h3>Your morning routine</h3><p class="guide-subtitle">Three simple steps to start the day</p></div></div>
+      <ol class="guide-steps">
+        <li><strong>Cleanse gently:</strong> Use lukewarm water and a mild, non-abrasive cleanser. If your skin is dry or sensitive and washing in the morning leaves it feeling tight, a water rinse may be enough—cleanse gently in the evening instead. Wash after heavy sweating too.</li>
+        <li><strong>Moisturise:</strong> Apply a simple, fragrance-free moisturiser while your skin is slightly damp. Choose a lighter lotion or gel if that feels more comfortable, or a cream if your skin feels dry. Oily skin still needs hydration.</li>
+        <li><strong>Protect from the sun:</strong> Finish with a broad-spectrum sunscreen labelled SPF 30 or higher. Choose water resistance when you will be swimming or sweating. When outdoors, reapply about every two hours and after swimming or sweating; shade and a hat add protection.</li>
+      </ol>
+      <div class="info-card"><span class="mini-label">Remember</span><p>Sunscreen is the final morning skincare step. A product that feels comfortable and is used consistently is more useful than a complicated routine you cannot stick with.</p></div>
+    </section>
+
+    <section class="guide-section guide-method-card">
+      <div class="guide-heading"><span class="step-number">02</span><div><p class="guide-kicker">EVERY EVENING</p><h3>Your evening routine</h3><p class="guide-subtitle">Remove the day and keep your skin comfortable</p></div></div>
+      <ol class="guide-steps">
+        <li><strong>Cleanse:</strong> Gently wash away sunscreen, sweat and everyday dirt with the same mild cleanser. Use your fingertips and lukewarm water—do not scrub, use a rough cloth or try to make your skin feel “squeaky clean.”</li>
+        <li><strong>Moisturise:</strong> Pat your face so it is not dripping, then apply your fragrance-free moisturiser. Use a little more on areas that feel dry and a lighter layer where your skin already feels comfortable.</li>
+        <li><strong>Stop there:</strong> A cleanser and moisturiser are enough for a basic evening routine. Toners, face scrubs, exfoliating pads, masks and multiple serums are not essential.</li>
+      </ol>
+      <div class="info-card"><span class="mini-label">Keep it easy</span><p>You can use the same gentle cleanser and moisturiser in both routines. You do not need separate products for every step of the day.</p></div>
+    </section>
+
+    <section class="guide-section guide-method-card">
+      <div class="guide-heading"><span class="step-number">03</span><div><p class="guide-kicker">ADJUST BY SKIN TYPE</p><h3>Small changes that can help</h3><p class="guide-subtitle">The basics stay the same; the texture may change</p></div></div>
+      <div class="info-card"><span class="mini-label">A useful distinction</span><h4>Sensitive skin can overlap</h4><p>Sensitivity is a reactivity trait, not always a separate skin type. You can have oily, dry, normal or combination skin that is also sensitive.</p></div>
+      <div class="result-grid routine-type-grid">
+        <article class="result-card routine-type-card"><h4>Normal · balanced</h4><p><strong>Morning:</strong> Use a gentle cleanser or rinse with water if your face already feels clean. Apply a light lotion if needed, then SPF 30+ sunscreen.</p><p><strong>Evening:</strong> Gently cleanse and use a simple light moisturiser if your skin feels dry or tight.</p></article>
+        <article class="result-card routine-type-card"><h4>Dry skin</h4><p><strong>Morning:</strong> A water rinse may be enough if cleansing makes your skin feel tight. Apply a fragrance-free cream to slightly damp skin, then sunscreen.</p><p><strong>Evening:</strong> Use a gentle, creamy cleanser and follow with a richer fragrance-free cream. Avoid hot water and harsh, drying products.</p></article>
+        <article class="result-card routine-type-card"><h4>Oily skin</h4><p><strong>Morning:</strong> Use a mild cleanser. Choose a lightweight, oil-free or non-comedogenic moisturiser, then SPF 30+ sunscreen.</p><p><strong>Evening:</strong> Cleanse gently and apply the same lightweight moisturiser. Do not scrub or skip moisturiser just because your skin gets shiny.</p></article>
+        <article class="result-card routine-type-card"><h4>Combination skin</h4><p><strong>Morning:</strong> Use a gentle cleanser, a light moisturiser and sunscreen. Add a little more moisturiser to dry areas if they need it.</p><p><strong>Evening:</strong> Cleanse gently, then adjust the amount of moisturiser by area—more on dry patches and a lighter layer on the T-zone.</p></article>
+        <article class="result-card routine-type-card result-card--wide"><h4>Sensitive or easily irritated</h4><p><strong>Morning:</strong> Keep it minimal: rinse with water or use a gentle fragrance-free cleanser if tolerated, apply a simple fragrance-free moisturiser and use sunscreen that feels comfortable.</p><p><strong>Evening:</strong> Gently cleanse and moisturise. Introduce only one new product at a time, and avoid fragranced products, scrubs and harsh toners. Stop using a product that causes burning or a rash.</p></article>
+      </div>
+    </section>
+
+    <section class="guide-section guide-method-card">
+      <div class="guide-heading"><span class="step-number">04</span><div><p class="guide-kicker">A FEW IMPORTANT NOTES</p><h3>Keep your routine safe</h3><p class="guide-subtitle">Healthy skin does not need a shelf full of trends</p></div></div>
+      <ul class="guide-tips">
+        <li><strong>Introduce products slowly:</strong> Add one new product at a time and follow its label directions. This makes it easier to notice which product may be irritating your skin.</li>
+        <li><strong>Do not chase trends:</strong> Avoid rough scrubs, harsh toners and complicated “anti-ageing” routines. For younger skin, do not add retinoids, exfoliating acids, strong serums or acne-treatment products unless a qualified dermatologist has advised you to use them.</li>
+        <li><strong>Skin can change:</strong> Weather, hormones, age and products can affect how your skin feels. A skin-type label is only a guide, not a permanent identity.</li>
+        <li><strong>Know when to get help:</strong> Ask a parent or guardian and a qualified dermatologist about persistent irritation, rashes, painful or ongoing acne, or breakouts that leave marks or scars. Do not use this guide to change a treatment already prescribed to you.</li>
+      </ul>
+      <div class="info-card routine-sources"><span class="mini-label">Research behind this guide</span><p>These general recommendations draw on public guidance from dermatology and paediatric health organisations. Read the original resources for more detail:</p>
+        <ul class="guide-tips routine-source-list">
+          <li><a href="https://www.healthychildren.org/English/ages-stages/teen/Pages/trendy-skin-care-for-tweens-and-teens-is-it-safe.aspx" target="_blank" rel="noopener noreferrer">American Academy of Pediatrics — Skincare guidance for tweens and teens (updated October 20, 2026)</a></li>
+          <li><a href="https://www.aad.org/news/dermatologist-guide-skincare" target="_blank" rel="noopener noreferrer">American Academy of Dermatology — A dermatologist’s guide to skincare (October 28, 2025)</a></li>
+          <li><a href="https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" target="_blank" rel="noopener noreferrer">American Academy of Dermatology — How to care for oily skin</a></li>
+          <li><a href="https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen" target="_blank" rel="noopener noreferrer">American Academy of Dermatology — How to apply sunscreen</a></li>
+          <li><a href="https://public.iadvl.org/everyday-skin-care" target="_blank" rel="noopener noreferrer">Indian Association of Dermatologists, Venereologists and Leprologists — Everyday skin care</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="guide-disclaimer" role="note"><strong>Important disclaimer:</strong> Glow Like a Star is not run by dermatologists, and this page is general educational information—not medical advice, a diagnosis or a treatment plan. We cannot examine your skin or know your medical history. These suggestions may help some people and may not suit others; even gentle products can cause reactions. If a product irritates your skin, stop using it. Speak with a parent or guardian and a qualified dermatologist about ongoing skin concerns, allergies, acne or rashes, or before starting medicated skincare. Never replace or change a treatment prescribed by your healthcare professional based on this page.</div>
+    <a class="back" href="#skincare">← Back to Skin Care</a>
   </section>
   <section class="subview" id="skincare-prototype3">
     <a class="back" href="#skincare">← Back to Skin Care</a>
