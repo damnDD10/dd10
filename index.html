@@ -333,6 +333,77 @@
   }
 
 
+  /* Match Method 03 and Method 04 to the updated guide cards */
+  .skin-guide > .guide-method-card:nth-of-type(3),
+  .skin-guide > .guide-method-card:nth-of-type(4) {
+    padding: 24px 22px 28px;
+    border: 1px solid var(--border-dark);
+    border-radius: 18px;
+    background: var(--bg-card-dark);
+    color: var(--text-on-dark);
+    box-shadow: none;
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .step-number,
+  .skin-guide > .guide-method-card:nth-of-type(4) .step-number {
+    background: var(--accent-primary);
+    color: #ffffff;
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .guide-kicker,
+  .skin-guide > .guide-method-card:nth-of-type(4) .guide-kicker,
+  .skin-guide > .guide-method-card:nth-of-type(3) .guide-subtitle,
+  .skin-guide > .guide-method-card:nth-of-type(4) .guide-subtitle {
+    color: var(--text-on-dark-muted);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .guide-heading h3,
+  .skin-guide > .guide-method-card:nth-of-type(4) .guide-heading h3,
+  .skin-guide > .guide-method-card:nth-of-type(3) .guide-steps,
+  .skin-guide > .guide-method-card:nth-of-type(4) .guide-steps,
+  .skin-guide > .guide-method-card:nth-of-type(4) .guide-tips {
+    color: var(--text-on-dark);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .guide-steps strong,
+  .skin-guide > .guide-method-card:nth-of-type(4) .guide-tips strong {
+    color: var(--text-on-dark);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .info-card {
+    padding: 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-tile-light);
+    color: var(--text-primary);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .info-card .mini-label {
+    color: var(--text-muted);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .info-card h4,
+  .skin-guide > .guide-method-card:nth-of-type(3) .info-card p,
+  .skin-guide > .guide-method-card:nth-of-type(3) .info-card strong {
+    color: var(--text-primary);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .result-grid { gap: 10px; }
+  .skin-guide > .guide-method-card:nth-of-type(3) .result-card {
+    padding: 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-tile-light);
+    color: var(--text-primary);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .result-card h4 {
+    color: var(--text-primary);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(3) .result-card p {
+    color: var(--text-muted);
+  }
+  .skin-guide > .guide-method-card:nth-of-type(4) .guide-tips li::marker {
+    color: var(--accent-primary);
+  }
+  @media (max-width: 520px) {
+    .skin-guide > .guide-method-card:nth-of-type(3),
+    .skin-guide > .guide-method-card:nth-of-type(4) {
+      padding: 20px 17px 25px;
+    }
+  }
+
   /* Compact editorial site search */
   .header-actions { display: flex; align-items: center; gap: 18px; }
   .search-toggle, .search-close { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #d9d4c9; border-radius: 50%; background: transparent; color: #555747; cursor: pointer; }
